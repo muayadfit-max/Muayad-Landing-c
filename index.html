@@ -2279,25 +2279,7 @@
     .note-body p { font-size: 1.08rem; line-height: 1.95; color: rgba(var(--text-rgb),0.8); margin-bottom: 12px; }
     .note-body strong { color: var(--text); font-weight: 800; }
 
-    .note-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px 0; }
-    .note-col { border-radius: 8px; padding: 20px 20px 16px; }
-    .note-col h3 { font-size: 0.95rem; font-weight: 900; margin-bottom: 12px; letter-spacing: 0.02em; }
-    .note-col ul { list-style: none; }
-    .note-col li {
-      display: flex; gap: 10px; align-items: flex-start;
-      font-size: 0.95rem; line-height: 1.6; padding: 7px 0;
-      border-top: 1px solid rgba(var(--line-rgb),0.07);
-    }
-    .note-col li:first-child { border-top: none; }
-    .note-col li span { flex-shrink: 0; font-weight: 900; }
-    .note-col--alone { background: rgba(var(--line-rgb),0.04); color: rgba(var(--text-rgb),0.62); }
-    .note-col--alone h3 { color: rgba(var(--text-rgb),0.55); }
-    .note-col--alone li span { color: #e5383b; }
-    .note-col--me { background: var(--blue-dim); border: 1px solid rgba(26,157,241,0.25); color: var(--text); }
-    .note-col--me h3 { color: var(--blue); }
-    .note-col--me li span { color: var(--blue); }
-
-    .note-close { font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 900; line-height: 1.7; margin-bottom: 26px; }
+    .note-close { font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 900; line-height: 1.7; margin: 22px 0 26px; }
     .note-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
     .note-sign { font-family: 'Aref Ruqaa', 'Caveat', var(--font); font-size: 2.1rem; color: var(--blue); line-height: 1; }
     [dir="ltr"] .note-sign { font-size: 2.4rem; }
@@ -2318,7 +2300,6 @@
       .note-from { flex-wrap: wrap; margin-bottom: 20px; }
       .note-tag { margin-inline-start: 0; order: -1; flex-basis: 100%; width: fit-content; flex-grow: 0; }
       .note-body p { font-size: 1rem; line-height: 1.9; }
-      .note-compare { grid-template-columns: 1fr; margin: 22px 0; }
       .note-close .scribble { white-space: normal; }
       .note-foot { flex-direction: column; align-items: stretch; }
       .note-cta { justify-content: center; }
@@ -2653,10 +2634,6 @@
       <div class="note-body">
         <p>أشتغل بس مع الناس اللي <strong>وقتهم ضيق</strong> — اللي ما عندهم وقت يتصفحون ويبحثون بنفسهم، أو يسألون الذكاء الاصطناعي وما يدرون إذا الجواب صح ولا غلط.</p>
         <p>هذولا ما يدورون معلومات… <strong>يدورون نتيجة.</strong> فيستثمرون في مدرب يختصر عليهم الطريق ويوصلهم لهدفهم بدون تضييع وقت — ووقتهم يحطونه في الشي اللي يرجع لهم بعائد.</p>
-      </div>
-      <div class="note-compare">
-        <div class="note-col note-col--alone"><h3>لحالك</h3><ul><li><span>✕</span>ساعات بحث وفيديوهات تناقض بعض</li><li><span>✕</span>تسأل الذكاء الاصطناعي وما تدري إذا الجواب صح</li><li><span>✕</span>تجرّب وتغلط… وترجع تبدأ من الصفر</li></ul></div>
-        <div class="note-col note-col--me"><h3>معي</h3><ul><li><span>✓</span>خطة مبنية عليك من أول يوم</li><li><span>✓</span>أعدّل لك أول بأول وانت مركّز على شغلك</li><li><span>✓</span>توصل لهدفك أسرع، بدون ما تضيّع وقتك</li></ul></div>
       </div>
       <p class="note-close">فإذا ما عندك وقت… <span class="scribble">فإنت في المكان الصح.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 6 C 40 2, 88 9, 128 5 S 182 6, 197 3"/><path pathLength="1" d="M10 15 C 52 11, 98 17, 146 13 S 186 14, 193 11"/></svg></span></p>
       <div class="note-foot">
