@@ -2332,6 +2332,56 @@
     .rw-tile:nth-child(5) { --r: 1.5deg; } .rw-tile:nth-child(6) { --r: -1.5deg; }
     .rw-tile:nth-child(7) { --r: 2deg; }   .rw-tile:nth-child(8) { --r: -1deg; }
     .rw-chats-label { margin-bottom: 0; }
+    /* Reveal gate: photos start blurred until the visitor chooses to view them */
+    .rw-stage { position: relative; margin-top: 22px; }
+    .rw-stage .rw-grid { margin-top: 0; }
+    .rw-tile img { clip-path: inset(0 round 3px); transition: filter 0.6s ease; }   /* keep the blur inside the frame */
+    .rw--locked .rw-tile img { filter: blur(16px) saturate(0.85); }
+    .rw--locked, .rw--locked .rw-tile { cursor: pointer; }
+    .rw-gate {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.35s ease;
+    }
+    .rw-gate-card {
+      max-width: 380px;
+      padding: 26px 26px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid rgba(var(--line-rgb),0.1);
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(15,40,70,0.22);
+    }
+    [data-theme="dark"] .rw-gate-card { box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .rw-gate-icon {
+      width: 48px; height: 48px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: var(--blue-dim); color: var(--blue);
+    }
+    .rw-gate-icon svg { width: 24px; height: 24px; }
+    .rw-gate-title { font-size: 1.15rem; font-weight: 900; margin-bottom: 6px; }
+    .rw-gate-desc { font-size: 0.9rem; line-height: 1.7; color: rgba(var(--text-rgb),0.65); margin-bottom: 18px; }
+    .rw-gate-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      width: 100%; padding: 14px 18px; border: none; border-radius: 4px;
+      background: var(--blue); color: #fff; cursor: pointer;
+      font-family: var(--font); font-size: 1rem; font-weight: 800;
+      transition: filter 0.2s;
+    }
+    .rw-gate-btn:hover { filter: brightness(1.1); }
+    .rw-gate-btn svg { width: 19px; height: 19px; }
+    [dir="ltr"] .rw-gate-btn { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.88rem; }
+    .rw-stage:not(.rw--locked) .rw-gate { opacity: 0; pointer-events: none; }
+    @media (max-width: 700px) {
+      .rw-gate { align-items: flex-start; padding: 22% 12px 0; }   /* card near the top of the tall phone grid */
+      .rw-gate-card { padding: 22px 18px 20px; }
+    }
+
     @media (max-width: 700px) {
       .rw { margin-bottom: 44px; }
       .rw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
@@ -2857,7 +2907,8 @@
     <!-- Results wall (photos from Canva "Photos testimonials") -->
     <div class="rw">
       <span class="lined-eyebrow reveal">📸 قبل وبعد</span>
-      <div class="rw-grid reveal">
+      <div class="rw-stage rw--locked reveal" id="rwStage">
+        <div class="rw-grid">
         <figure class="rw-tile"><img src="images/results/result-1.jpg" alt="نتيجة متدرب 1: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
         <figure class="rw-tile"><img src="images/results/result-2.jpg" alt="نتيجة متدرب 2: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
         <figure class="rw-tile"><img src="images/results/result-3.jpg" alt="نتيجة متدرب 3: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
@@ -2866,6 +2917,15 @@
         <figure class="rw-tile"><img src="images/results/result-6.jpg" alt="نتيجة متدرب 6: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
         <figure class="rw-tile"><img src="images/results/result-7.jpg" alt="نتيجة متدرب 7: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
         <figure class="rw-tile"><img src="images/results/result-8.jpg" alt="نتيجة متدرب 8: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        </div>
+        <div class="rw-gate">
+          <div class="rw-gate-card">
+            <div class="rw-gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div>
+            <p class="rw-gate-title">نتائج حقيقية: قبل وبعد</p>
+            <p class="rw-gate-desc">الصور فيها متدربين بدون قميص، عشان كذا خليناها مخفية.</p>
+            <button type="button" class="rw-gate-btn" aria-controls="rwStage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>اضغط لعرض الصور</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -3137,6 +3197,14 @@
       setTimeout(() => { btn.classList.remove('copied'); btn.textContent = label; }, 1800);
     });
   });
+})();
+
+/* ── Before/after wall: photos stay blurred until the visitor asks to see them ── */
+(function () {
+  const stage = document.getElementById('rwStage');
+  if (!stage) return;
+  const open = () => stage.classList.remove('rw--locked');
+  stage.addEventListener('click', open);   // the button, or a tap anywhere on the blurred photos
 })();
 
 /* ── Theme toggle: light by default, dark on request, choice remembered ── */
