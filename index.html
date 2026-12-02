@@ -2305,6 +2305,41 @@
       .note-cta { justify-content: center; }
     }
 
+    /* ══════════════════════════════════════
+       RESULTS WALL — before/after photos as pinned prints (no reveal gate)
+    ══════════════════════════════════════ */
+    .rw { margin: 8px auto 64px; max-width: 1000px; }
+    .rw-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 26px 22px;
+      margin-top: 22px;
+    }
+    .rw-tile {
+      margin: 0;
+      padding: 8px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(15,40,70,0.08), 0 14px 30px rgba(15,40,70,0.12);
+      transform: rotate(var(--r, 0deg));
+      transition: transform 0.3s cubic-bezier(.16,1,.3,1), box-shadow 0.3s;
+    }
+    [data-theme="dark"] .rw-tile { box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
+    .rw-tile:hover { transform: rotate(0deg) scale(1.04); box-shadow: 0 20px 44px rgba(15,40,70,0.2); position: relative; z-index: 2; }
+    .rw-tile img { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 3px; }
+    .rw-tile:nth-child(1) { --r: -2deg; }  .rw-tile:nth-child(2) { --r: 1.5deg; }
+    .rw-tile:nth-child(3) { --r: -1deg; }  .rw-tile:nth-child(4) { --r: 2deg; }
+    .rw-tile:nth-child(5) { --r: 1.5deg; } .rw-tile:nth-child(6) { --r: -1.5deg; }
+    .rw-tile:nth-child(7) { --r: 2deg; }   .rw-tile:nth-child(8) { --r: -1deg; }
+    .rw-chats-label { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      .rw { margin-bottom: 44px; }
+      .rw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+      .rw-tile { padding: 5px; }
+      .rw-tile:nth-child(odd) { --r: -1deg; } .rw-tile:nth-child(even) { --r: 1deg; }
+    }
+    @media (hover: none) { .rw-tile:hover { transform: rotate(var(--r, 0deg)); box-shadow: 0 14px 30px rgba(15,40,70,0.12); } }
+
     /* ── LIGHT THEME: faint text tuned for black backgrounds is too pale on white ── */
     :root:not([data-theme="dark"]) .footer-tagline,
     :root:not([data-theme="dark"]) .footer-email,
@@ -2817,8 +2852,24 @@
 <section id="testimonials">
   <div class="container">
     <h2 class="section-title reveal reveal-delay-1">وش قالوا عني</h2>
-    <p class="section-sub reveal reveal-delay-2" style="color:rgba(var(--text-rgb),0.45);">رسائل حقيقية من متدربين حققوا نتائج</p>
+    <p class="section-sub reveal reveal-delay-2" style="color:rgba(var(--text-rgb),0.45);">صور ورسائل حقيقية من متدربين حققوا نتائج</p>
 
+    <!-- Results wall (photos from Canva "Photos testimonials") -->
+    <div class="rw">
+      <span class="lined-eyebrow reveal">📸 قبل وبعد</span>
+      <div class="rw-grid reveal">
+        <figure class="rw-tile"><img src="images/results/result-1.jpg" alt="نتيجة متدرب 1: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-2.jpg" alt="نتيجة متدرب 2: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-3.jpg" alt="نتيجة متدرب 3: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-4.jpg" alt="نتيجة متدرب 4: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-5.jpg" alt="نتيجة متدرب 5: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-6.jpg" alt="نتيجة متدرب 6: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-7.jpg" alt="نتيجة متدرب 7: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-8.jpg" alt="نتيجة متدرب 8: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+      </div>
+    </div>
+
+    <span class="lined-eyebrow rw-chats-label reveal">💬 من رسائلهم</span>
     <div class="testimonial-grid">
 
       <!-- Card 1 -->
