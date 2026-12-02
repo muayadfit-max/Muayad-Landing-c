@@ -2122,13 +2122,14 @@
     .lined-eyebrow::after { content: ''; width: 42px; height: 1.5px; background: currentColor; opacity: 0.7; }
     [dir="ltr"] .lined-eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
 
-    .res-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 330px));
+    .res-grid {                          /* flex so a part-filled last row stays centred */
+      display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       gap: 24px;
       text-align: start;
     }
+    .res-grid > .res-card { flex: 0 1 330px; min-width: 270px; }
     .res-card {
       display: flex;
       flex-direction: column;
@@ -2890,6 +2891,38 @@
           <div class="res-actions">
             <a class="res-btn res-btn--primary" href="../resources/fat-loss-protocol.pdf" download="muayadfit-fat-loss-protocol.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Free download</a>
             <a class="res-btn res-btn--ghost" href="../resources/fat-loss-protocol.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="res-card reveal reveal-delay-1">
+        <a class="res-cover" href="../resources/achilles-rehab.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../resources/achilles-rehab.jpg" alt="Cover of the Achilles pain guide" loading="lazy" width="720" height="1059" style="object-position: center 45%;" />
+        </a>
+        <div class="res-body">
+          <div class="res-tags"><span class="res-free">FREE</span><span>Injuries</span><span>Achilles</span><span>3 phases</span></div>
+          <h3 class="res-title">How I Got Rid of Achilles Pain</h3>
+          <p class="res-desc">The 3-phase rehab I used myself: exercises with photos, sets and reps, and when to move on to the next phase.</p>
+          <p class="res-meta">PDF · 9 pages · 5.9 MB · in Arabic</p>
+          <div class="res-actions">
+            <a class="res-btn res-btn--primary" href="../resources/achilles-rehab.pdf" download="muayadfit-achilles-rehab.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Free download</a>
+            <a class="res-btn res-btn--ghost" href="../resources/achilles-rehab.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="res-card reveal reveal-delay-2">
+        <a class="res-cover" href="../resources/water-retention.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../resources/water-retention.jpg" alt="Cover of the water retention guide" loading="lazy" width="720" height="932" style="object-position: center 50%;" />
+        </a>
+        <div class="res-body">
+          <div class="res-tags"><span class="res-free">FREE</span><span>Water retention</span><span>Weight</span><span>Nutrition</span></div>
+          <h3 class="res-title">How to Get Rid of Water Retention</h3>
+          <p class="res-desc">Is it water or fat? Why InBody printouts aren't accurate, and what really makes you hold water: salt, overtraining, poor sleep and hydration, potassium and hormones.</p>
+          <p class="res-meta">PDF · 11 pages · 6.2 MB · in Arabic</p>
+          <div class="res-actions">
+            <a class="res-btn res-btn--primary" href="../resources/water-retention.pdf" download="muayadfit-water-retention.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Free download</a>
+            <a class="res-btn res-btn--ghost" href="../resources/water-retention.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</a>
           </div>
         </div>
       </article>
