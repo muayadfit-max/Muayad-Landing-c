@@ -1362,7 +1362,7 @@
        SECTION 7 — FOR WHO
     ══════════════════════════════════════ */
     #for-who {
-      background: var(--bg-alt);
+      background: var(--bg);
       padding: 100px 20px;
       text-align: center;
     }
@@ -2107,7 +2107,7 @@
     /* ══════════════════════════════════════
        FREE RESOURCES — downloadable files (one .res-card per file)
     ══════════════════════════════════════ */
-    #resources { background: var(--bg); padding: 100px 20px; text-align: center; }
+    #resources { background: var(--bg-alt); padding: 100px 20px; text-align: center; }
     .lined-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -2733,6 +2733,85 @@
   </div>
 </section>
 
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="container">
+    <h2 class="section-title reveal reveal-delay-1">وش قالوا عني</h2>
+    <p class="section-sub reveal reveal-delay-2" style="color:rgba(var(--text-rgb),0.45);">صور ورسائل حقيقية من متدربين حققوا نتائج</p>
+
+    <!-- Results wall (photos from Canva "Photos testimonials") -->
+    <div class="rw">
+      <span class="lined-eyebrow reveal">📸 قبل وبعد</span>
+      <div class="rw-stage rw--locked reveal" id="rwStage">
+        <div class="rw-grid">
+        <figure class="rw-tile"><img src="images/results/result-1.jpg" alt="نتيجة متدرب 1: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-2.jpg" alt="نتيجة متدرب 2: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-3.jpg" alt="نتيجة متدرب 3: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-4.jpg" alt="نتيجة متدرب 4: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-5.jpg" alt="نتيجة متدرب 5: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-6.jpg" alt="نتيجة متدرب 6: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-7.jpg" alt="نتيجة متدرب 7: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        <figure class="rw-tile"><img src="images/results/result-8.jpg" alt="نتيجة متدرب 8: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
+        </div>
+        <div class="rw-gate">
+          <div class="rw-gate-card">
+            <div class="rw-gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div>
+            <p class="rw-gate-title">نتائج حقيقية: قبل وبعد</p>
+            <p class="rw-gate-desc">الصور فيها متدربين بدون قميص، عشان كذا خليناها مخفية.</p>
+            <button type="button" class="rw-gate-btn" aria-controls="rwStage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>اضغط لعرض الصور</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="lined-eyebrow rw-chats-label reveal">💬 من رسائلهم</span>
+    <div class="testimonial-grid">
+
+      <!-- Card 1 -->
+      <div class="wa-card">
+        <div class="wa-bubble"><p>هلا مويد بغيت اشكرك على النظام الجميل 🔥<br/>صراحة م توقعت بخسر ٨ كيلو ونص خلال رمضان. اشكرك من كل قلبي 🔥🔥</p><div class="wa-time">4:00 PM ✓✓</div></div>
+        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">خسرت ٨.٥ كيلو خلال رمضان</div></div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="wa-card">
+        <div class="wa-bubble"><p>من يوم بدايتي في الجم و وقفتك معي ما انساها</p><div class="wa-time">2:29 AM ✓✓</div></div>
+        <div class="wa-bubble"><p>كنت ٥٠ كج لما بادي معك و الحين ٧٢ 💪</p><div class="wa-time">2:29 AM ✓✓</div></div>
+        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">من ٥٠ إلى ٧٢ كج — +٢٢ كيلو عضل</div></div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="wa-card">
+        <div class="wa-bubble"><p>كل عام وانت بخير كوتش مؤيد<br/>مشكور ع البرنامج الممتع والمفيد الحمدلله كان برنامج مريح صحيح 🤍</p><div class="wa-time">12:58 PM ✓✓</div></div>
+        <div class="wa-bubble"><p>والدليل وزني ف رمضان ينقص الحمدلله<br/>مشكور وايد وجزاك الله خير الجزاء 🤍🤍</p><div class="wa-time">12:58 PM ✓✓</div></div>
+        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">نقصان وزن في رمضان</div></div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="wa-card">
+        <div class="wa-bubble"><p>هاي كوتش 😎<br/>اليوم ودعت السبعون</p><div class="wa-time">11:46 AM ✓✓</div></div>
+        <div class="wa-bubble"><p>Officially 69.00 🎉</p><div class="wa-time">11:46 AM ✓✓</div></div>
+        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">كسر حاجز الـ٧٠ كيلو</div></div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="wa-card">
+        <div class="wa-bubble"><p>احيانا التغيير في كلمة من مؤثر</p><div class="wa-time">12:47 PM ✓✓</div></div>
+        <div class="wa-bubble"><p>ماتوقعت ف يوم يتقبل لدرجة صار ياخذ شنطة الجيم وهو رايح الدوام</p><div class="wa-time">12:47 PM ✓✓</div></div>
+        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">تغيّر نمط حياته كامل</div></div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="wa-card">
+        <div class="wa-bubble"><p>🔥🔥🔥🔥 ما قصرت الوحش</p><div class="wa-time">9:18 PM ✓✓</div></div>
+        <div class="wa-bubble"><p>ان شا الله بكون على العيد خسرت ٥ كيلوا 🤝🔥</p><div class="wa-time">9:18 PM ✓✓</div></div>
+        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">في طريقه لـ ٥ كيلو قبل العيد</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ══ PERSONAL NOTE — who I work with ══ -->
 <section id="note">
   <div class="container">
@@ -2921,85 +3000,6 @@
           </tr>
         </tfoot>
       </table>
-    </div>
-  </div>
-</section>
-
-<!-- ══ TESTIMONIALS ══ -->
-<section id="testimonials">
-  <div class="container">
-    <h2 class="section-title reveal reveal-delay-1">وش قالوا عني</h2>
-    <p class="section-sub reveal reveal-delay-2" style="color:rgba(var(--text-rgb),0.45);">صور ورسائل حقيقية من متدربين حققوا نتائج</p>
-
-    <!-- Results wall (photos from Canva "Photos testimonials") -->
-    <div class="rw">
-      <span class="lined-eyebrow reveal">📸 قبل وبعد</span>
-      <div class="rw-stage rw--locked reveal" id="rwStage">
-        <div class="rw-grid">
-        <figure class="rw-tile"><img src="images/results/result-1.jpg" alt="نتيجة متدرب 1: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
-        <figure class="rw-tile"><img src="images/results/result-2.jpg" alt="نتيجة متدرب 2: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
-        <figure class="rw-tile"><img src="images/results/result-3.jpg" alt="نتيجة متدرب 3: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
-        <figure class="rw-tile"><img src="images/results/result-4.jpg" alt="نتيجة متدرب 4: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
-        <figure class="rw-tile"><img src="images/results/result-5.jpg" alt="نتيجة متدرب 5: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
-        <figure class="rw-tile"><img src="images/results/result-6.jpg" alt="نتيجة متدرب 6: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
-        <figure class="rw-tile"><img src="images/results/result-7.jpg" alt="نتيجة متدرب 7: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
-        <figure class="rw-tile"><img src="images/results/result-8.jpg" alt="نتيجة متدرب 8: صورة قبل وبعد" width="320" height="320" loading="lazy" /></figure>
-        </div>
-        <div class="rw-gate">
-          <div class="rw-gate-card">
-            <div class="rw-gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div>
-            <p class="rw-gate-title">نتائج حقيقية: قبل وبعد</p>
-            <p class="rw-gate-desc">الصور فيها متدربين بدون قميص، عشان كذا خليناها مخفية.</p>
-            <button type="button" class="rw-gate-btn" aria-controls="rwStage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>اضغط لعرض الصور</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <span class="lined-eyebrow rw-chats-label reveal">💬 من رسائلهم</span>
-    <div class="testimonial-grid">
-
-      <!-- Card 1 -->
-      <div class="wa-card">
-        <div class="wa-bubble"><p>هلا مويد بغيت اشكرك على النظام الجميل 🔥<br/>صراحة م توقعت بخسر ٨ كيلو ونص خلال رمضان. اشكرك من كل قلبي 🔥🔥</p><div class="wa-time">4:00 PM ✓✓</div></div>
-        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">خسرت ٨.٥ كيلو خلال رمضان</div></div>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="wa-card">
-        <div class="wa-bubble"><p>من يوم بدايتي في الجم و وقفتك معي ما انساها</p><div class="wa-time">2:29 AM ✓✓</div></div>
-        <div class="wa-bubble"><p>كنت ٥٠ كج لما بادي معك و الحين ٧٢ 💪</p><div class="wa-time">2:29 AM ✓✓</div></div>
-        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">من ٥٠ إلى ٧٢ كج — +٢٢ كيلو عضل</div></div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="wa-card">
-        <div class="wa-bubble"><p>كل عام وانت بخير كوتش مؤيد<br/>مشكور ع البرنامج الممتع والمفيد الحمدلله كان برنامج مريح صحيح 🤍</p><div class="wa-time">12:58 PM ✓✓</div></div>
-        <div class="wa-bubble"><p>والدليل وزني ف رمضان ينقص الحمدلله<br/>مشكور وايد وجزاك الله خير الجزاء 🤍🤍</p><div class="wa-time">12:58 PM ✓✓</div></div>
-        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">نقصان وزن في رمضان</div></div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="wa-card">
-        <div class="wa-bubble"><p>هاي كوتش 😎<br/>اليوم ودعت السبعون</p><div class="wa-time">11:46 AM ✓✓</div></div>
-        <div class="wa-bubble"><p>Officially 69.00 🎉</p><div class="wa-time">11:46 AM ✓✓</div></div>
-        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">كسر حاجز الـ٧٠ كيلو</div></div>
-      </div>
-
-      <!-- Card 5 -->
-      <div class="wa-card">
-        <div class="wa-bubble"><p>احيانا التغيير في كلمة من مؤثر</p><div class="wa-time">12:47 PM ✓✓</div></div>
-        <div class="wa-bubble"><p>ماتوقعت ف يوم يتقبل لدرجة صار ياخذ شنطة الجيم وهو رايح الدوام</p><div class="wa-time">12:47 PM ✓✓</div></div>
-        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">تغيّر نمط حياته كامل</div></div>
-      </div>
-
-      <!-- Card 6 -->
-      <div class="wa-card">
-        <div class="wa-bubble"><p>🔥🔥🔥🔥 ما قصرت الوحش</p><div class="wa-time">9:18 PM ✓✓</div></div>
-        <div class="wa-bubble"><p>ان شا الله بكون على العيد خسرت ٥ كيلوا 🤝🔥</p><div class="wa-time">9:18 PM ✓✓</div></div>
-        <div class="wa-footer"><div class="wa-stars">⭐⭐⭐⭐⭐</div><div class="wa-label">في طريقه لـ ٥ كيلو قبل العيد</div></div>
-      </div>
-
     </div>
   </div>
 </section>
