@@ -2187,6 +2187,58 @@
     [dir="ltr"] .res-btn { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.8rem; }
     @media (max-width: 768px) { #resources { padding: 64px 16px; } }
 
+    /* Hero: secondary outlined button next to the main CTA */
+    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14.5px 32px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 1.08rem;
+      font-weight: 800;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .btn-ghost-light svg { width: 17px; height: 17px; }
+    [dir="ltr"] .btn-ghost-light { text-transform: uppercase; letter-spacing: 0.06em; }
+    @media (max-width: 768px) {
+      .hero-btns { flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+      .btn-ghost-light { width: 100%; max-width: 320px; font-size: 1rem; }
+      #resources { scroll-margin-top: 60px; }   /* clear the fixed top bar */
+    }
+
+    /* Hand-drawn red double underline (draws itself when the title appears) */
+    .scribble { position: relative; display: inline-block; white-space: nowrap; }
+    .scribble svg {
+      position: absolute;
+      left: -4%;
+      width: 108%;
+      bottom: -0.42em;
+      height: 0.5em;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .scribble path {
+      fill: none;
+      stroke: #e5383b;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    .reveal.visible .scribble path { animation: scribble-draw 0.55s ease-out 0.45s forwards; }
+    .reveal.visible .scribble path + path { animation-delay: 0.75s; }
+    @keyframes scribble-draw { to { stroke-dashoffset: 0; } }
+    #resources .section-title { line-height: 1.5; text-wrap: balance; }   /* room for the lines, no lone last word */
+    [dir="ltr"] .scribble svg { bottom: -0.14em; height: 0.42em; }       /* Latin has shallower descenders */
+    @media (max-width: 560px) { [dir="ltr"] #resources .section-title { line-height: 1.7; } }
+
     /* ── LIGHT THEME: faint text tuned for black backgrounds is too pale on white ── */
     :root:not([data-theme="dark"]) .footer-tagline,
     :root:not([data-theme="dark"]) .footer-email,
@@ -2354,10 +2406,16 @@
     </div>
 
     <div class="hero-cta-wrap">
-      <a href="#pricing" class="btn-primary" id="heroCta">
-        Join Now
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </a>
+      <div class="hero-btns">
+        <a href="#pricing" class="btn-primary" id="heroCta">
+          Join Now
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#resources" class="btn-ghost-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Free resources
+        </a>
+      </div>
       <span class="hero-hint">👇 Pick the package that fits you</span>
     </div>
   </div>
@@ -2783,7 +2841,7 @@
 <section id="resources">
   <div class="container">
     <span class="lined-eyebrow reveal">Free resources</span>
-    <h2 class="section-title reveal reveal-delay-1">Not ready to join? Start free 👇</h2>
+    <h2 class="section-title reveal reveal-delay-1">Browse the files I share for <span class="scribble">free<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 6 C 40 2, 88 9, 128 5 S 182 6, 197 3"/><path pathLength="1" d="M10 15 C 52 11, 98 17, 146 13 S 186 14, 193 11"/></svg></span> 👇 they might help you</h2>
     <p class="section-sub reveal reveal-delay-2">Ready-made programs and guides you can download and start today — new files added regularly.</p>
 
     <div class="res-grid">
