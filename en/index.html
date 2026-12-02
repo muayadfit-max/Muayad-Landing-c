@@ -2105,6 +2105,88 @@
       letter-spacing: 0.06em;
     }
 
+    /* ══════════════════════════════════════
+       FREE RESOURCES — downloadable files (one .res-card per file)
+    ══════════════════════════════════════ */
+    #resources { background: var(--bg); padding: 100px 20px; text-align: center; }
+    .lined-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+    .lined-eyebrow::before,
+    .lined-eyebrow::after { content: ''; width: 42px; height: 1.5px; background: currentColor; opacity: 0.7; }
+    [dir="ltr"] .lined-eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 340px));
+      justify-content: center;
+      gap: 24px;
+      text-align: start;
+    }
+    .res-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid rgba(var(--line-rgb),0.09);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .res-card:hover { transform: translateY(-4px); border-color: rgba(26,157,241,0.35); }
+    .res-cover {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-alt);
+      border-bottom: 1px solid rgba(var(--line-rgb),0.08);
+    }
+    .res-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s; }
+    .res-card:hover .res-cover img { transform: scale(1.03); }
+    .res-tags .res-free { background: var(--blue); color: #fff; font-weight: 800; letter-spacing: 0.04em; }
+    .res-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 20px 20px 22px; }
+    .res-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .res-tags span {
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--blue-dim);
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .res-title { font-size: 1.15rem; font-weight: 900; line-height: 1.45; }
+    .res-desc { font-size: 0.9rem; line-height: 1.75; color: rgba(var(--text-rgb),0.68); }
+    .res-meta { font-size: 0.8rem; font-weight: 600; color: rgba(var(--text-rgb),0.55); }
+    .res-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .res-btn {
+      flex: 1 1 auto;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 12px;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 800;
+      transition: filter 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .res-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .res-btn--primary { background: var(--blue); color: #fff; }
+    .res-btn--primary:hover { filter: brightness(1.1); }
+    .res-btn--ghost { border: 1.5px solid rgba(var(--line-rgb),0.2); color: var(--text); }
+    .res-btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
+    [dir="ltr"] .res-btn { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.8rem; }
+    @media (max-width: 768px) { #resources { padding: 64px 16px; } }
+
     /* ── LIGHT THEME: faint text tuned for black backgrounds is too pale on white ── */
     :root:not([data-theme="dark"]) .footer-tagline,
     :root:not([data-theme="dark"]) .footer-email,
@@ -2691,6 +2773,37 @@
           <li>📋 You want a generic plan from the internet</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FREE RESOURCES ══
+     To add a file: put the PDF (and a cover .jpg) in /resources, then copy one
+     <article class="res-card"> block below and change its text, links and image. -->
+<section id="resources">
+  <div class="container">
+    <span class="lined-eyebrow reveal">Free resources</span>
+    <h2 class="section-title reveal reveal-delay-1">Not ready to join? Start free 👇</h2>
+    <p class="section-sub reveal reveal-delay-2">Ready-made programs and guides you can download and start today — new files added regularly.</p>
+
+    <div class="res-grid">
+
+      <article class="res-card reveal reveal-delay-1">
+        <a class="res-cover" href="../resources/home-program-women-3-days.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../resources/home-program-women-3-days.jpg" alt="Cover of the 3-day home program for women" loading="lazy" width="720" height="1059" />
+        </a>
+        <div class="res-body">
+          <div class="res-tags"><span class="res-free">FREE</span><span>Women</span><span>Home workouts</span><span>3 days / week</span></div>
+          <h3 class="res-title">3-Day Home Program for Women</h3>
+          <p class="res-desc">Dumbbell workouts at home: 4 rounds per training day, with videos showing every move, a sheet to log your weights and reps, and answers to common questions.</p>
+          <p class="res-meta">PDF · 9 pages · 5.8 MB · in Arabic</p>
+          <div class="res-actions">
+            <a class="res-btn res-btn--primary" href="../resources/home-program-women-3-days.pdf" download="muayadfit-home-program-women-3-days.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Free download</a>
+            <a class="res-btn res-btn--ghost" href="../resources/home-program-women-3-days.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</a>
+          </div>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
