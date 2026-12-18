@@ -2421,6 +2421,135 @@
     }
     @media (hover: none) { .rw-tile:hover { transform: rotate(var(--r, 0deg)); box-shadow: 0 14px 30px rgba(15,40,70,0.12); } }
 
+    /* ══════════════════════════════════════
+       10K PLAN — week by week, one box per day
+    ══════════════════════════════════════ */
+    #run10k { background: var(--bg); padding: 100px 20px; text-align: center; }
+    #run10k .section-title span { color: var(--blue); }
+    .rk-finder {
+      max-width: 720px; margin: 0 auto 34px; padding: 22px 24px; text-align: start;
+      background: var(--bg-alt); border: 1px solid rgba(var(--line-rgb),0.08); border-radius: 10px;
+    }
+    .rk-finder h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 4px; }
+    .rk-finder > p { font-size: 0.9rem; color: rgba(var(--text-rgb),0.65); margin-bottom: 14px; }
+    .rk-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+    .rk-form label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: rgba(var(--text-rgb),0.75); }
+    .rk-form input {
+      width: 100%; padding: 12px 14px; border-radius: 6px; font: inherit; font-weight: 700;
+      background: var(--surface); color: var(--text); border: 1px solid rgba(var(--line-rgb),0.16);
+    }
+    .rk-form input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,157,241,0.18); }
+    .rk-form button, .rk-nav button {
+      border: none; border-radius: 4px; cursor: pointer; font-family: var(--font); font-weight: 800;
+    }
+    .rk-form button { padding: 13px 22px; background: var(--blue); color: #fff; font-size: 0.95rem; white-space: nowrap; }
+    .rk-err { grid-column: 1 / -1; color: var(--err); font-size: 0.85rem; font-weight: 700; min-height: 0; }
+    .rk-result {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 6px;
+      background: var(--blue-dim); border: 1px solid rgba(26,157,241,0.25); font-size: 0.92rem; line-height: 1.7;
+    }
+    .rk-result.show { display: block; }
+    .rk-result b.rk-badge { color: var(--blue); }
+
+    .rk-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .rk-tab {
+      min-width: 170px; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-family: var(--font);
+      background: var(--surface); color: var(--text); border: 1.5px solid rgba(var(--line-rgb),0.14);
+      text-align: center; transition: border-color 0.2s, background 0.2s;
+    }
+    .rk-tab b { display: block; font-size: 1rem; font-weight: 900; }
+    .rk-tab small { font-size: 0.78rem; font-weight: 700; color: rgba(var(--text-rgb),0.55); }
+    .rk-tab[aria-selected="true"] { border-color: var(--blue); background: var(--blue-dim); }
+    .rk-tab[aria-selected="true"] small { color: var(--blue); }
+    .rk-desc { max-width: 720px; margin: 0 auto 26px; font-size: 0.95rem; line-height: 1.8; color: rgba(var(--text-rgb),0.7); }
+
+    .rk-board {
+      max-width: 1000px; margin: 0 auto; padding: 24px; text-align: start;
+      background: var(--surface); border: 1px solid rgba(var(--line-rgb),0.08); border-radius: 12px;
+      box-shadow: var(--card-shadow);
+    }
+    .rk-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .rk-nav button {
+      padding: 10px 16px; font-size: 0.86rem; background: transparent; color: var(--text);
+      border: 1.5px solid rgba(var(--line-rgb),0.18);
+    }
+    .rk-nav button:disabled { opacity: 0.35; cursor: default; }
+    .rk-nav button:not(:disabled):hover { border-color: var(--blue); color: var(--blue); }
+    .rk-week-title { text-align: center; }
+    .rk-week-title b { display: block; font-size: 1.35rem; font-weight: 900; }
+    .rk-week-title span { font-size: 0.82rem; font-weight: 700; color: rgba(var(--text-rgb),0.55); }
+    .rk-progress { height: 5px; border-radius: 99px; background: rgba(var(--line-rgb),0.08); margin: 16px 0 12px; overflow: hidden; }
+    .rk-progress i { display: block; height: 100%; background: var(--blue); border-radius: 99px; transition: width 0.35s ease; }
+    .rk-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 18px; }
+    .rk-chip {
+      width: 36px; height: 36px; border-radius: 6px; cursor: pointer; font-family: var(--font); font-weight: 800; font-size: 0.88rem;
+      background: transparent; color: rgba(var(--text-rgb),0.7); border: 1px solid rgba(var(--line-rgb),0.15);
+    }
+    .rk-chip.done { background: rgba(var(--line-rgb),0.05); }
+    .rk-chip[aria-current="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .rk-summary { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; font-size: 0.84rem; font-weight: 700; color: rgba(var(--text-rgb),0.65); }
+    .rk-summary span { padding: 5px 10px; border-radius: 4px; background: rgba(var(--line-rgb),0.05); }
+
+    .rk-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .rk-day {
+      --c: #0a7cc5;
+      position: relative; padding: 14px 14px 14px; border-radius: 8px;
+      background: var(--bg-alt); border: 1px solid rgba(var(--line-rgb),0.08);
+      border-top: 3px solid var(--c);
+      animation: rk-in 0.35s ease both;
+    }
+    @keyframes rk-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .rk-day-name { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; color: rgba(var(--text-rgb),0.55); margin-bottom: 8px; }
+    .rk-kind {
+      display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 4px;
+      font-size: 0.76rem; font-weight: 800; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent);
+    }
+    .rk-text { font-size: 0.93rem; line-height: 1.7; font-weight: 600; color: var(--text); }
+    .rk-day[data-k="rw"]    { --c: #0a7cc5; }
+    .rk-day[data-k="run"]   { --c: #16a34a; }
+    .rk-day[data-k="speed"] { --c: #ea580c; }
+    .rk-day[data-k="cross"] { --c: #7c3aed; }
+    .rk-day[data-k="flex"]  { --c: #0d9488; }
+    .rk-day[data-k="taper"] { --c: #0284c7; }
+    .rk-day[data-k="walk"], .rk-day[data-k="rest"] { --c: #94a3b8; }
+    .rk-day[data-k="rest"] .rk-text, .rk-day[data-k="walk"] .rk-text { color: rgba(var(--text-rgb),0.6); font-weight: 500; }
+    .rk-day[data-k="race"] {
+      --c: #d4a800; background: linear-gradient(135deg, rgba(245,200,66,0.18), rgba(245,200,66,0.05));
+      border-color: rgba(245,200,66,0.5);
+    }
+    [data-theme="dark"] .rk-day[data-k="race"] { --c: var(--gold); }
+    .rk-notes { margin-top: 18px; font-size: 0.86rem; line-height: 1.8; color: rgba(var(--text-rgb),0.65); text-align: center; }
+
+    .rk-safety { max-width: 1000px; margin: 40px auto 0; text-align: start; }
+    .rk-safety h3 { text-align: center; font-size: 1.15rem; font-weight: 900; margin-bottom: 16px; }
+    .rk-safety-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .rk-safety-grid div { padding: 16px; border-radius: 8px; border: 1px solid rgba(var(--line-rgb),0.08); background: var(--surface); }
+    .rk-safety-grid b { display: block; font-size: 0.92rem; font-weight: 900; margin-bottom: 6px; }
+    .rk-safety-grid p { font-size: 0.84rem; line-height: 1.7; color: rgba(var(--text-rgb),0.68); }
+
+    @media (max-width: 900px) { .rk-safety-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) { #run10k { padding: 64px 16px; } }
+    @media (max-width: 560px) {
+      .rk-finder { padding: 18px 16px; }
+      .rk-form { grid-template-columns: 1fr 1fr; }
+      .rk-form button { grid-column: 1 / -1; }
+      .rk-tab { min-width: 0; flex: 1 1 0; padding: 10px 6px; }
+      .rk-board { padding: 16px 12px; }
+      .rk-nav button { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .rk-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }   /* arrow only, label kept for screen readers */
+      .rk-week-title b { font-size: 1.15rem; white-space: nowrap; }
+      .rk-tab b { display: none; }                                    /* phones: short duration only */
+      .rk-tab small { font-size: 0.92rem; font-weight: 900; color: var(--text); }
+      .rk-chip { width: 32px; height: 32px; font-size: 0.8rem; }
+      .rk-days { grid-template-columns: 1fr; gap: 8px; }
+      .rk-day { display: grid; grid-template-columns: 64px 1fr; column-gap: 12px; padding: 12px; border-top-width: 1px; border-inline-start: 3px solid var(--c); }
+      .rk-day-name { grid-row: 1 / 3; margin: 2px 0 0; font-size: 0.8rem; }
+      .rk-kind { justify-self: start; margin-bottom: 4px; }
+      .rk-text { font-size: 0.88rem; }
+      .rk-safety-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .rk-day { animation: none; } }
+
     /* ── LIGHT THEME: faint text tuned for black backgrounds is too pale on white ── */
     :root:not([data-theme="dark"]) .footer-tagline,
     :root:not([data-theme="dark"]) .footer-email,
@@ -3130,6 +3259,48 @@
   </div>
 </section>
 
+<!-- ══ 10K TRAINING PLAN — week by week, one box per day ══ -->
+<section id="run10k">
+  <div class="container">
+    <span class="lined-eyebrow reveal">🏃 10K Challenge</span>
+    <h2 class="section-title reveal reveal-delay-1">Discover Your Ideal <span>10K Plan</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Expert, science-based running programs designed for the Gulf climate. Find the perfect progression for your current fitness level in 30 seconds.</p>
+
+    <div class="rk-finder reveal">
+      <h3>Assessment Calculator</h3>
+      <p>Fill in the two fields below to reveal your recommended protocol.</p>
+      <form class="rk-form" id="rkForm" novalidate>
+        <div><label for="rkWeight">Body Weight (kg)</label><input id="rkWeight" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="85" /></div>
+        <div><label for="rkDistance">Current Max Continuous Run (km)</label><input id="rkDistance" type="number" inputmode="decimal" min="0" max="15" step="0.1" placeholder="2.5" /></div>
+        <button type="submit">Find My Ideal Plan</button>
+        <div class="rk-err" id="rkErr" aria-live="polite"></div>
+      </form>
+      <div class="rk-result" id="rkResult" aria-live="polite"></div>
+    </div>
+
+    <div class="rk-tabs" role="tablist"><button type="button" class="rk-tab" role="tab" data-plan="A" aria-selected="false"><b>12 Weeks to 10K</b><small>12 Weeks</small></button><button type="button" class="rk-tab" role="tab" data-plan="C" aria-selected="false"><b>10 Weeks to 10K</b><small>10 Weeks</small></button><button type="button" class="rk-tab" role="tab" data-plan="B" aria-selected="false"><b>6 Weeks to 10K</b><small>6 Weeks</small></button></div>
+    <p class="rk-desc" id="rkDesc"></p>
+
+    <div class="rk-board" id="rkBoard">
+      <div class="rk-nav">
+        <button type="button" id="rkPrev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> <span class="rk-nav-label">Previous week</span></button>
+        <div class="rk-week-title"><b id="rkWeekTitle"></b><span id="rkPlanName"></span></div>
+        <button type="button" id="rkNext"><span class="rk-nav-label">Next week</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="rk-progress"><i id="rkBar"></i></div>
+      <div class="rk-chips" id="rkChips" aria-label="Choose a week"></div>
+      <div class="rk-summary" id="rkSummary"></div>
+      <div class="rk-days" id="rkDays"></div>
+      <p class="rk-notes">Follow this day-by-day progression. Listen to your body and never skip rest days.<br />💡 Every run: start with a 5-minute brisk walk and finish with a 5-minute walk.</p>
+    </div>
+
+    <div class="rk-safety">
+      <h3>Safety & Hot Climate Guidelines</h3>
+      <div class="rk-safety-grid"><div><b>Timing is Critical</b><p>Always schedule your runs for early morning (before 7 AM) or late evening to avoid peak sun and heat exhaustion.</p></div><div><b>Hydration Strategy</b><p>Don't wait until you're thirsty. Pre-hydrate adequately and use electrolyte supplements for runs lasting longer than 45 minutes.</p></div><div><b>Listen to Your Body</b><p>Muscle adaptation happens during rest. Never skip your scheduled rest days, and cross-train (cycle, swim) if your joints feel overloaded.</p></div><div><b>Pacing & Heart Rate</b><p>Run at a conversational pace (Zone 2). If you are gasping for breath, slow down or walk. Heat naturally increases your heart rate.</p></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ FINAL CTA ══ -->
 <!-- ══ SCROLL-DRAWN BRAND STROKE ══ -->
 <section id="brandStroke" class="brand-stroke" aria-label="Motivational message">
@@ -3236,6 +3407,68 @@
   if (!stage) return;
   const open = () => stage.classList.remove('rw--locked');
   stage.addEventListener('click', open);   // the button, or a tap anywhere on the blurred photos
+})();
+
+/* ── 10K plan: week-by-week day boxes (data from the 10K training-plan tool) ── */
+(function () {
+  const D = {"plans": {"A": [[{"k": "rw", "t": "10× (30s run / 1 min walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "10× (1 min run / 1 min walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "rw", "t": "12× (1 min run / 1 min walk)"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "10× (90s run / 1 min walk)"}, {"k": "cross", "t": "25 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "8× (2 min run / 1 min walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "rw", "t": "10× (90s run / 30s walk)"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "8× (2:30 min run / 1 min walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "8× (3 min run / 1 min walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "rw", "t": "6× (4 min run / 1 min walk)"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "5× (5 min run / 1 min walk)"}, {"k": "cross", "t": "35 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "2× (10 min run / 1 min walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "rw", "t": "2× (10 min run / 30s walk)"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "40 min easy continuous run"}, {"k": "cross", "t": "35 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "flex", "t": "Run 15 min or cross-train 30 min"}, {"k": "flex", "t": "Easy run or cross-train 30 min"}, {"k": "run", "t": "3.2 km at an easy, comfortable pace without stopping"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "45 min easy continuous run"}, {"k": "cross", "t": "40 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "flex", "t": "Run 15 min or cross-train 30 min"}, {"k": "flex", "t": "Easy run or cross-train 30 min"}, {"k": "run", "t": "4.8 km at an easy, comfortable pace"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "5.6 km at an easy, comfortable pace"}, {"k": "cross", "t": "45 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "flex", "t": "Run 15 min or cross-train 30 min"}, {"k": "flex", "t": "Easy run or cross-train 30 min"}, {"k": "speed", "t": "Fartlek: 5.6 km with 10× 1 min hard efforts"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "7.2 km at an easy, comfortable pace"}, {"k": "cross", "t": "50 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "flex", "t": "Run 15 min or cross-train 30 min"}, {"k": "flex", "t": "Easy run or cross-train 30 min"}, {"k": "speed", "t": "Fartlek: 6.4 km with 10× 1 min hard efforts"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "7.2 km at an easy, comfortable pace"}, {"k": "cross", "t": "50 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "flex", "t": "Run 20 min or cross-train 30 min"}, {"k": "flex", "t": "Easy run or cross-train 30 min"}, {"k": "speed", "t": "Fartlek: 7.2 km with 6× 2 min hard efforts"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "8 km at an easy, comfortable pace"}, {"k": "cross", "t": "60 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "flex", "t": "Run 20 min or cross-train 30 min"}, {"k": "flex", "t": "Easy run or cross-train 30 min"}, {"k": "speed", "t": "Fartlek: 8 km with 4× 3 min hard efforts"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "9.6 km at an easy, comfortable pace"}, {"k": "cross", "t": "55 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "8.8 km at an easy, comfortable pace"}, {"k": "speed", "t": "Run: 6.4 km with 2× 5 min hard efforts"}, {"k": "speed", "t": "Easy run: 6.4 km with 2× 5 min hard efforts"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "6.4 km at an easy, comfortable pace"}, {"k": "cross", "t": "35 min cycling, swimming, elliptical or strength"}, {"k": "run", "t": "45 min easy continuous run"}, {"k": "rest", "t": "Let your body recover"}, {"k": "taper", "t": "Shake-out run, 3–4 km"}, {"k": "race", "t": "Run your 10K! 🏁"}, {"k": "rest", "t": "Let your body recover"}]], "C": [[{"k": "rw", "t": "5× (30s jog / 30s walk), then 10 min easy jog"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "15 min easy continuous run"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "10× (1 min jog / 30s walk), then 15 min easy jog"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "10× (30s jog / 30s walk), then 10 min easy jog"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "20 min easy continuous run"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "5× (5 min jog / 1 min walk), then 40 min walk"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "3× (10 min run / 90s walk)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "25 min easy continuous run"}, {"k": "rest", "t": "Let your body recover"}, {"k": "walk", "t": "Active rest: 10 min easy jog"}, {"k": "rw", "t": "10 min jog, 3 min walk, 10 min jog"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "10× (3 min run / 1 min walk)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "25 min easy continuous run"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "20 min jog, 90s walk, 10 min jog"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "6× (5 min run / 1 min walk)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "25 min easy continuous run"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "15 min jog, 90s walk, 15 min jog"}, {"k": "walk", "t": "45 min walk"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "10× (4 min run / 1 min walk)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "30 min easy continuous run"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "15 min jog, 90s walk, 15 min jog"}, {"k": "run", "t": "35 min easy continuous run"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "speed", "t": "30 min easy run + 4× 100 m strides (walk back to recover)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "speed", "t": "Run 10 min, walk 90s, then 4 rounds of (3 min jog / 1 min walk, 2 min jog / 1 min walk, 1 min jog / 2 min walk)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "45 min easy continuous run"}, {"k": "walk", "t": "45 min walk"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "speed", "t": "30 min easy run + 4× 100 m strides (walk back to recover)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "20 min jog, 90s walk, 10 min jog"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "50 min easy continuous run"}, {"k": "walk", "t": "60 min walk"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "speed", "t": "30 min easy run + 4× 100 m strides (walk back to recover)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "speed", "t": "10× (1 min jog / 1 min walk), walk 3 min, then repeat it all"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "5 km easy run (or 40 min)"}, {"k": "walk", "t": "45 min walk"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "speed", "t": "30 min easy run + 4× 100 m strides (walk back to recover)"}, {"k": "rest", "t": "Let your body recover"}, {"k": "speed", "t": "Run 10 min, walk 90s, then jog 5-4-3-2-1 min with a 1 min walk between"}, {"k": "rest", "t": "Let your body recover"}, {"k": "taper", "t": "15 min easy run"}, {"k": "race", "t": "Run your 10K! 🏁"}, {"k": "rest", "t": "Let your body recover"}]], "B": [[{"k": "rw", "t": "10× (30s run / 1 min walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "8× (3 min run / 1 min walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "rw", "t": "6× (4 min run / 1 min walk)"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "rw", "t": "10× (90s run / 1 min walk)"}, {"k": "cross", "t": "35 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "rw", "t": "2× (10 min run / 30s walk)"}, {"k": "cross", "t": "30 min cycling, swimming, elliptical or strength"}, {"k": "run", "t": "3 km at an easy, comfortable pace"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "4 km at an easy, comfortable pace"}, {"k": "cross", "t": "45 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "run", "t": "5 km at an easy, comfortable pace"}, {"k": "flex", "t": "Easy run or cross-train 30 min"}, {"k": "run", "t": "5.5 km at an easy, comfortable pace"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "6.5 km at an easy, comfortable pace"}, {"k": "cross", "t": "45 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "speed", "t": "Intervals: 5 km with 10× 1 min hard efforts"}, {"k": "flex", "t": "Easy run or cross-train 30 min"}, {"k": "run", "t": "7 km at an easy, comfortable pace"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "8 km at an easy, comfortable pace"}, {"k": "cross", "t": "50 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "speed", "t": "Intervals: 8 km with 10× 1 min hard efforts"}, {"k": "flex", "t": "Run 20 min or cross-train 30 min"}, {"k": "run", "t": "9-10 km at an easy, comfortable pace"}, {"k": "rest", "t": "Let your body recover"}], [{"k": "run", "t": "6.5 km at an easy, comfortable pace"}, {"k": "cross", "t": "45 min cycling, swimming, elliptical or strength"}, {"k": "rest", "t": "Let your body recover"}, {"k": "taper", "t": "20 min easy run + 4× 75 m strides"}, {"k": "rest", "t": "Let your body recover"}, {"k": "race", "t": "Run your 10K! 🏁"}, {"k": "rest", "t": "Let your body recover"}]]}, "names": {"A": "12 Weeks to 10K", "C": "10 Weeks to 10K", "B": "6 Weeks to 10K"}, "descs": {"A": "Focuses on walk/run intervals to build cardiovascular endurance while protecting joints. Ideal for heavier runners or those just starting out.", "C": "A structured progression from short walk/runs to continuous long runs. Perfect for those who can jog lightly but need to build distance.", "B": "For runners who can already handle 4km+. Focuses on interval training, tempo runs, and structured weekly mileage increases."}, "focus": {"A": "<strong>Focus:</strong> Walk/run intervals + musculoskeletal protection and joint safety.", "C": "<strong>Focus:</strong> Steady endurance building transitioning smoothly to progressive long runs.", "B": "<strong>Focus:</strong> Interval running, tempo efforts, and structured weekly mileage progression."}, "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "kinds": {"rw": "Walk + run", "run": "Easy run", "speed": "Speed work", "cross": "Cross-training", "flex": "Run or cross-train", "walk": "Active rest", "rest": "Rest", "taper": "Taper", "race": "Race day"}, "summary": {"run": "run days", "cross": "cross-training", "rest": "rest"}, "week": "Week", "of": "of", "badge": "Recommended Plan", "errW": "Please enter a valid weight.", "errD": "Please enter a valid distance."};
+  const $ = id => document.getElementById(id);
+  if (!$('rkDays')) return;
+  const KEY = 'muayadfit-10k';
+  let state = { plan: 'A', week: 0 };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && D.plans[s.plan]) state = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  function render() {
+    const weeks = D.plans[state.plan];
+    state.week = Math.min(Math.max(state.week, 0), weeks.length - 1);
+    const n = state.week + 1, total = weeks.length;
+    document.querySelectorAll('.rk-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.plan === state.plan)));
+    $('rkDesc').textContent = D.descs[state.plan];
+    $('rkWeekTitle').textContent = D.week + ' ' + n + ' ' + D.of + ' ' + total;
+    $('rkPlanName').textContent = D.names[state.plan];
+    $('rkBar').style.width = (n / total * 100) + '%';
+    $('rkPrev').disabled = state.week === 0;
+    $('rkNext').disabled = state.week === total - 1;
+
+    $('rkChips').innerHTML = weeks.map((_, i) =>
+      '<button type="button" class="rk-chip' + (i < state.week ? ' done' : '') + '" data-week="' + i + '"' +
+      (i === state.week ? ' aria-current="true"' : '') + '>' + (i + 1) + '</button>').join('');
+
+    const week = weeks[state.week];
+    const count = k => week.filter(d => k.includes(d.k)).length;
+    const runs = count(['rw', 'run', 'speed', 'taper', 'race']), cross = count(['cross', 'flex']), rest = count(['rest', 'walk']);
+    $('rkSummary').innerHTML = '<span>🏃 ' + runs + ' ' + D.summary.run + '</span>' +
+      (cross ? '<span>🚴 ' + cross + ' ' + D.summary.cross + '</span>' : '') + '<span>😴 ' + rest + ' ' + D.summary.rest + '</span>';
+
+    $('rkDays').innerHTML = week.map((d, i) =>
+      '<div class="rk-day" data-k="' + d.k + '" style="animation-delay:' + (i * 40) + 'ms">' +
+      '<div class="rk-day-name">' + D.days[i] + '</div>' +
+      '<span class="rk-kind">' + D.kinds[d.k] + '</span>' +
+      '<div class="rk-text">' + d.t + '</div></div>').join('');
+    save();
+  }
+  const go = (plan, week) => { if (plan) state.plan = plan; state.week = week; render(); };
+
+  document.querySelectorAll('.rk-tab').forEach(t => t.addEventListener('click', () => go(t.dataset.plan, 0)));
+  $('rkPrev').addEventListener('click', () => go(null, state.week - 1));
+  $('rkNext').addEventListener('click', () => go(null, state.week + 1));
+  $('rkChips').addEventListener('click', e => { const b = e.target.closest('.rk-chip'); if (b) go(null, +b.dataset.week); });
+
+  // Plan finder: same rule as the 10K tool (weight ≥ 100 or < 2 km → 12 weeks; ≥ 4 km → 6 weeks; else 10 weeks)
+  $('rkForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const w = parseFloat($('rkWeight').value), km = parseFloat($('rkDistance').value);
+    if (isNaN(w) || w <= 0) { $('rkErr').textContent = D.errW; return; }
+    if (isNaN(km) || km < 0) { $('rkErr').textContent = D.errD; return; }
+    $('rkErr').textContent = '';
+    const plan = (w >= 100 || km < 2) ? 'A' : (km >= 4 ? 'B' : 'C');
+    $('rkResult').innerHTML = '<b class="rk-badge">' + D.badge + ': ' + D.names[plan] + '</b><br>' + D.focus[plan];
+    $('rkResult').classList.add('show');
+    go(plan, 0);
+    setTimeout(() => document.querySelector('.rk-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  });
+  render();
 })();
 
 /* ── Theme toggle: light by default, dark on request, choice remembered ── */
