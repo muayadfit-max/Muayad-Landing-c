@@ -2484,6 +2484,26 @@
     .rk-tab[aria-selected="true"] small { color: var(--blue); }
     .rk-desc { max-width: 720px; margin: 0 auto 26px; font-size: 0.95rem; line-height: 1.8; color: rgba(var(--text-rgb),0.7); }
 
+    .rk-warmup {
+      max-width: 760px; margin: 0 auto 26px; padding: 18px; display: flex; align-items: center; gap: 24px; text-align: start;
+      background: var(--bg-alt); border: 1px solid rgba(var(--line-rgb),0.08); border-radius: 12px;
+    }
+    .rk-warmup-video {
+      position: relative; flex: 0 0 220px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; padding: 0; border: none;
+      background: #0f1720; cursor: zoom-in; box-shadow: 0 10px 30px rgba(15,23,32,0.18);
+    }
+    .rk-warmup-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .rk-warmup-video i {
+      position: absolute; bottom: 10px; inset-inline-end: 10px; width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.55); color: #fff; pointer-events: none;
+    }
+    .rk-warmup h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 8px; }
+    .rk-warmup p { font-size: 0.93rem; line-height: 1.8; color: rgba(var(--text-rgb),0.72); }
+    .rk-warmup p + p { margin-top: 6px; font-size: 0.85rem; color: rgba(var(--text-rgb),0.55); }
+    @media (max-width: 640px) {
+      .rk-warmup { flex-direction: column; text-align: center; padding: 18px 14px; gap: 16px; }
+      .rk-warmup-video { flex-basis: auto; width: min(240px, 70vw); }
+    }
     .rk-board {
       max-width: 1000px; margin: 0 auto; padding: 24px; text-align: start;
       background: var(--surface); border: 1px solid rgba(var(--line-rgb),0.08); border-radius: 12px;
@@ -3378,6 +3398,18 @@
     <div class="rk-tabs" role="tablist"><button type="button" class="rk-tab" role="tab" data-plan="A" aria-selected="false"><b>12 أسبوع للـ 10 كم</b><small>12 أسبوع</small></button><button type="button" class="rk-tab" role="tab" data-plan="C" aria-selected="false"><b>10 أسابيع للـ 10 كم</b><small>10 أسابيع</small></button><button type="button" class="rk-tab" role="tab" data-plan="B" aria-selected="false"><b>6 أسابيع للـ 10 كم</b><small>6 أسابيع</small></button></div>
     <p class="rk-desc" id="rkDesc"></p>
 
+    <div class="rk-warmup reveal">
+      <button type="button" class="rk-warmup-video" id="rkWarmup" aria-label="فيديو الإحماء، اضغط لملء الشاشة">
+        <video src="videos/warmup.mp4" poster="videos/warmup.jpg" muted loop playsinline preload="none" disablepictureinpicture></video>
+        <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></i>
+      </button>
+      <div>
+        <h3>قبل ما تركض: الإحماء 🔥</h3>
+        <p>إحماء سريع أقل من 30 ثانية… سوّه قبل كل جلسة جري عشان تجهز عضلاتك ومفاصلك وتقلل خطر الإصابة.</p>
+        <p>كرره مرتين إذا الجو بارد أو جسمك متيبس.</p>
+      </div>
+    </div>
+
     <div class="rk-board" id="rkBoard">
       <div class="rk-nav">
         <button type="button" id="rkPrev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> <span class="rk-nav-label">الأسبوع السابق</span></button>
@@ -3624,6 +3656,24 @@
     setTimeout(() => $('rkResult').scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
   });
   render();
+})();
+
+/* ── 10K warm-up clip: silent loop that plays only while on screen; tap for full screen ── */
+(function () {
+  const btn = document.getElementById('rkWarmup');
+  if (!btn) return;
+  const v = btn.querySelector('video');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !calm.matches) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: 0.35 }).observe(btn);
+  }
+  btn.addEventListener('click', () => {
+    v.play().catch(() => {});
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
 })();
 
 /* ── Theme toggle: light by default, dark on request, choice remembered ── */
