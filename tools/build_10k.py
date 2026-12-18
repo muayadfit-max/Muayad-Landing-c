@@ -82,6 +82,7 @@ def build(cfg):
         head = re.sub(r'(<meta ' + k + r' content=")[^"]*', lambda m: m[1] + cfg["title"], head, count=1)
     for k in ('property="og:description"', 'name="twitter:description"'):
         head = re.sub(r'(<meta ' + k + r' content=")[^"]*', lambda m: m[1] + cfg["desc"], head, count=1)
+    head = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m[1] + "https://muayadfit.com/images/og-10k.jpg", head)
     head = re.sub(r'\n  <!-- Structured data:.*?</script>\n', "\n", head, count=1, flags=re.S)
     head = head.replace("  </style>\n", EXTRA_CSS + "  </style>\n") if head.count("  </style>\n") == 1 else head
     assert EXTRA_CSS in head
@@ -95,7 +96,7 @@ def build(cfg):
     bar = re.sub(r'<a href="#note">[^<]*</a>', '<a href="' + cfg["home"] + '">' + cfg["bar_btn"] + '</a>', bar, count=1)
 
     section = one(r'<!-- ══ 10K TRAINING PLAN.*?\n</section>\n', src)[0]
-    section = re.sub(r'(src|poster)="(?:\.\./)?videos/', r'\1="/videos/', section)
+    section = re.sub(r'(src|poster)="(?:\.\./)?(videos|images)/', r'\1="/\2/', section)
     by = ('    <a class="rk-by reveal" href="' + cfg["home"] + '"><img src="/profile.jpg" alt="" /> <span>' + cfg["by"] + '</span> ' + cfg["name"] + '</a><br />\n')
     section = section.replace('  <div class="container">\n', '  <div class="container">\n' + by, 1)
 

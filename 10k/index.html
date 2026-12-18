@@ -40,7 +40,7 @@
   <meta property="og:url" content="https://muayadfit.com/10k/" />
   <meta property="og:title" content="خطة الـ 10 كم المجانية | مؤيد العبري — muayadfit" />
   <meta property="og:description" content="جاوب على 6 أسئلة واعرف خطة الـ 10 كم اللي تناسب مستواك: 6 أو 10 أو 12 أسبوع، يوم بيوم، مع فيديو إحماء. مجاناً من مؤيد العبري." />
-  <meta property="og:image" content="https://muayadfit.com/og-image.png" />
+  <meta property="og:image" content="https://muayadfit.com/images/og-10k.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="muayadfit — تدريب وتغذية مخصصة" />
@@ -49,7 +49,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="خطة الـ 10 كم المجانية | مؤيد العبري — muayadfit" />
   <meta name="twitter:description" content="جاوب على 6 أسئلة واعرف خطة الـ 10 كم اللي تناسب مستواك: 6 أو 10 أو 12 أسبوع، يوم بيوم، مع فيديو إحماء. مجاناً من مؤيد العبري." />
-  <meta name="twitter:image" content="https://muayadfit.com/og-image.png" />
+  <meta name="twitter:image" content="https://muayadfit.com/images/og-10k.jpg" />
 
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2467,6 +2467,35 @@
       box-shadow: var(--card-shadow);
     }
     .rk-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    /* Week header: the trail photo fades into a dark panel that holds the week controls */
+    .rk-banner {
+      position: relative; display: flex; align-items: center; min-height: 330px; margin: -24px -24px 18px;
+      border-radius: 12px 12px 0 0; overflow: hidden; background: #10161c; color: #fff;
+    }
+    .rk-banner img {
+      position: absolute; top: 0; bottom: 0; inset-inline-end: 0; width: 54%; height: 100%;
+      object-fit: cover; object-position: 52% 30%;
+      -webkit-mask-image: linear-gradient(to left, #000 55%, transparent); mask-image: linear-gradient(to left, #000 55%, transparent);
+    }
+    [dir="rtl"] .rk-banner img { -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+    .rk-banner-shade { display: none; }
+    .rk-banner-body { position: relative; width: 50%; padding: 28px; }
+    .rk-banner .rk-week-title b, .rk-banner .rk-nav button { white-space: nowrap; }
+    .rk-banner .rk-nav button { color: #fff; border-color: rgba(255,255,255,0.35); background: rgba(16,22,28,0.35); }
+    .rk-banner .rk-nav button:not(:disabled):hover { border-color: #fff; color: #fff; }
+    .rk-banner .rk-week-title b { color: #fff; font-size: 1.5rem; }
+    .rk-banner .rk-week-title span { color: rgba(255,255,255,0.7); }
+    .rk-banner .rk-progress { background: rgba(255,255,255,0.18); margin: 18px 0 10px; }
+    .rk-banner .rk-progress i { background: #1a9df1; }
+    .rk-banner-tag { font-size: 0.85rem; font-weight: 700; color: rgba(255,255,255,0.75); text-align: center; }
+    @media (max-width: 900px) {
+      .rk-banner { align-items: flex-end; min-height: 340px; margin: -16px -12px 16px; }
+      .rk-banner img { width: 100%; object-position: 52% 30%; -webkit-mask-image: none; mask-image: none; }
+      [dir="rtl"] .rk-banner img { -webkit-mask-image: none; mask-image: none; }
+      .rk-banner-shade { display: block; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,22,28,0.95) 28%, rgba(16,22,28,0.15) 70%, rgba(16,22,28,0) 100%); }
+      .rk-banner-body { width: 100%; padding: 16px 14px 14px; }
+      .rk-banner .rk-week-title b { font-size: 1.2rem; }
+    }
     .rk-nav button {
       padding: 10px 16px; font-size: 0.86rem; background: transparent; color: var(--text);
       border: 1.5px solid rgba(var(--line-rgb),0.18);
@@ -2800,12 +2829,19 @@
     </div>
 
     <div class="rk-board" id="rkBoard">
+      <div class="rk-banner">
+        <img src="/images/run-trail.jpg" alt="مؤيد يركض في سباق جبلي في عُمان" width="1600" height="1066" loading="lazy" decoding="async" />
+        <div class="rk-banner-shade"></div>
+        <div class="rk-banner-body">
       <div class="rk-nav">
         <button type="button" id="rkPrev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> <span class="rk-nav-label">الأسبوع السابق</span></button>
         <div class="rk-week-title"><b id="rkWeekTitle"></b><span id="rkPlanName"></span></div>
         <button type="button" id="rkNext"><span class="rk-nav-label">الأسبوع الجاي</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       </div>
       <div class="rk-progress"><i id="rkBar"></i></div>
+      <p class="rk-banner-tag">كل أسبوع خطوة أقرب لخط النهاية 🏁</p>
+        </div>
+      </div>
       <div class="rk-chips" id="rkChips" aria-label="اختار الأسبوع"></div>
       <div class="rk-summary" id="rkSummary"></div>
       <div class="rk-days" id="rkDays"></div>
