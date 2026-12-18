@@ -2419,6 +2419,135 @@
     }
     @media (hover: none) { .rw-tile:hover { transform: rotate(var(--r, 0deg)); box-shadow: 0 14px 30px rgba(15,40,70,0.12); } }
 
+    /* ══════════════════════════════════════
+       10K PLAN — week by week, one box per day
+    ══════════════════════════════════════ */
+    #run10k { background: var(--bg); padding: 100px 20px; text-align: center; }
+    #run10k .section-title span { color: var(--blue); }
+    .rk-finder {
+      max-width: 720px; margin: 0 auto 34px; padding: 22px 24px; text-align: start;
+      background: var(--bg-alt); border: 1px solid rgba(var(--line-rgb),0.08); border-radius: 10px;
+    }
+    .rk-finder h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 4px; }
+    .rk-finder > p { font-size: 0.9rem; color: rgba(var(--text-rgb),0.65); margin-bottom: 14px; }
+    .rk-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+    .rk-form label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: rgba(var(--text-rgb),0.75); }
+    .rk-form input {
+      width: 100%; padding: 12px 14px; border-radius: 6px; font: inherit; font-weight: 700;
+      background: var(--surface); color: var(--text); border: 1px solid rgba(var(--line-rgb),0.16);
+    }
+    .rk-form input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,157,241,0.18); }
+    .rk-form button, .rk-nav button {
+      border: none; border-radius: 4px; cursor: pointer; font-family: var(--font); font-weight: 800;
+    }
+    .rk-form button { padding: 13px 22px; background: var(--blue); color: #fff; font-size: 0.95rem; white-space: nowrap; }
+    .rk-err { grid-column: 1 / -1; color: var(--err); font-size: 0.85rem; font-weight: 700; min-height: 0; }
+    .rk-result {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 6px;
+      background: var(--blue-dim); border: 1px solid rgba(26,157,241,0.25); font-size: 0.92rem; line-height: 1.7;
+    }
+    .rk-result.show { display: block; }
+    .rk-result b.rk-badge { color: var(--blue); }
+
+    .rk-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .rk-tab {
+      min-width: 170px; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-family: var(--font);
+      background: var(--surface); color: var(--text); border: 1.5px solid rgba(var(--line-rgb),0.14);
+      text-align: center; transition: border-color 0.2s, background 0.2s;
+    }
+    .rk-tab b { display: block; font-size: 1rem; font-weight: 900; }
+    .rk-tab small { font-size: 0.78rem; font-weight: 700; color: rgba(var(--text-rgb),0.55); }
+    .rk-tab[aria-selected="true"] { border-color: var(--blue); background: var(--blue-dim); }
+    .rk-tab[aria-selected="true"] small { color: var(--blue); }
+    .rk-desc { max-width: 720px; margin: 0 auto 26px; font-size: 0.95rem; line-height: 1.8; color: rgba(var(--text-rgb),0.7); }
+
+    .rk-board {
+      max-width: 1000px; margin: 0 auto; padding: 24px; text-align: start;
+      background: var(--surface); border: 1px solid rgba(var(--line-rgb),0.08); border-radius: 12px;
+      box-shadow: var(--card-shadow);
+    }
+    .rk-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .rk-nav button {
+      padding: 10px 16px; font-size: 0.86rem; background: transparent; color: var(--text);
+      border: 1.5px solid rgba(var(--line-rgb),0.18);
+    }
+    .rk-nav button:disabled { opacity: 0.35; cursor: default; }
+    .rk-nav button:not(:disabled):hover { border-color: var(--blue); color: var(--blue); }
+    .rk-week-title { text-align: center; }
+    .rk-week-title b { display: block; font-size: 1.35rem; font-weight: 900; }
+    .rk-week-title span { font-size: 0.82rem; font-weight: 700; color: rgba(var(--text-rgb),0.55); }
+    .rk-progress { height: 5px; border-radius: 99px; background: rgba(var(--line-rgb),0.08); margin: 16px 0 12px; overflow: hidden; }
+    .rk-progress i { display: block; height: 100%; background: var(--blue); border-radius: 99px; transition: width 0.35s ease; }
+    .rk-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 18px; }
+    .rk-chip {
+      width: 36px; height: 36px; border-radius: 6px; cursor: pointer; font-family: var(--font); font-weight: 800; font-size: 0.88rem;
+      background: transparent; color: rgba(var(--text-rgb),0.7); border: 1px solid rgba(var(--line-rgb),0.15);
+    }
+    .rk-chip.done { background: rgba(var(--line-rgb),0.05); }
+    .rk-chip[aria-current="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .rk-summary { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; font-size: 0.84rem; font-weight: 700; color: rgba(var(--text-rgb),0.65); }
+    .rk-summary span { padding: 5px 10px; border-radius: 4px; background: rgba(var(--line-rgb),0.05); }
+
+    .rk-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .rk-day {
+      --c: #0a7cc5;
+      position: relative; padding: 14px 14px 14px; border-radius: 8px;
+      background: var(--bg-alt); border: 1px solid rgba(var(--line-rgb),0.08);
+      border-top: 3px solid var(--c);
+      animation: rk-in 0.35s ease both;
+    }
+    @keyframes rk-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .rk-day-name { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; color: rgba(var(--text-rgb),0.55); margin-bottom: 8px; }
+    .rk-kind {
+      display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 4px;
+      font-size: 0.76rem; font-weight: 800; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent);
+    }
+    .rk-text { font-size: 0.93rem; line-height: 1.7; font-weight: 600; color: var(--text); }
+    .rk-day[data-k="rw"]    { --c: #0a7cc5; }
+    .rk-day[data-k="run"]   { --c: #16a34a; }
+    .rk-day[data-k="speed"] { --c: #ea580c; }
+    .rk-day[data-k="cross"] { --c: #7c3aed; }
+    .rk-day[data-k="flex"]  { --c: #0d9488; }
+    .rk-day[data-k="taper"] { --c: #0284c7; }
+    .rk-day[data-k="walk"], .rk-day[data-k="rest"] { --c: #94a3b8; }
+    .rk-day[data-k="rest"] .rk-text, .rk-day[data-k="walk"] .rk-text { color: rgba(var(--text-rgb),0.6); font-weight: 500; }
+    .rk-day[data-k="race"] {
+      --c: #d4a800; background: linear-gradient(135deg, rgba(245,200,66,0.18), rgba(245,200,66,0.05));
+      border-color: rgba(245,200,66,0.5);
+    }
+    [data-theme="dark"] .rk-day[data-k="race"] { --c: var(--gold); }
+    .rk-notes { margin-top: 18px; font-size: 0.86rem; line-height: 1.8; color: rgba(var(--text-rgb),0.65); text-align: center; }
+
+    .rk-safety { max-width: 1000px; margin: 40px auto 0; text-align: start; }
+    .rk-safety h3 { text-align: center; font-size: 1.15rem; font-weight: 900; margin-bottom: 16px; }
+    .rk-safety-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .rk-safety-grid div { padding: 16px; border-radius: 8px; border: 1px solid rgba(var(--line-rgb),0.08); background: var(--surface); }
+    .rk-safety-grid b { display: block; font-size: 0.92rem; font-weight: 900; margin-bottom: 6px; }
+    .rk-safety-grid p { font-size: 0.84rem; line-height: 1.7; color: rgba(var(--text-rgb),0.68); }
+
+    @media (max-width: 900px) { .rk-safety-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 768px) { #run10k { padding: 64px 16px; } }
+    @media (max-width: 560px) {
+      .rk-finder { padding: 18px 16px; }
+      .rk-form { grid-template-columns: 1fr 1fr; }
+      .rk-form button { grid-column: 1 / -1; }
+      .rk-tab { min-width: 0; flex: 1 1 0; padding: 10px 6px; }
+      .rk-board { padding: 16px 12px; }
+      .rk-nav button { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .rk-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }   /* arrow only, label kept for screen readers */
+      .rk-week-title b { font-size: 1.15rem; white-space: nowrap; }
+      .rk-tab b { display: none; }                                    /* phones: short duration only */
+      .rk-tab small { font-size: 0.92rem; font-weight: 900; color: var(--text); }
+      .rk-chip { width: 32px; height: 32px; font-size: 0.8rem; }
+      .rk-days { grid-template-columns: 1fr; gap: 8px; }
+      .rk-day { display: grid; grid-template-columns: 64px 1fr; column-gap: 12px; padding: 12px; border-top-width: 1px; border-inline-start: 3px solid var(--c); }
+      .rk-day-name { grid-row: 1 / 3; margin: 2px 0 0; font-size: 0.8rem; }
+      .rk-kind { justify-self: start; margin-bottom: 4px; }
+      .rk-text { font-size: 0.88rem; }
+      .rk-safety-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .rk-day { animation: none; } }
+
     /* ── LIGHT THEME: faint text tuned for black backgrounds is too pale on white ── */
     :root:not([data-theme="dark"]) .footer-tagline,
     :root:not([data-theme="dark"]) .footer-email,
@@ -3127,6 +3256,48 @@
   </div>
 </section>
 
+<!-- ══ 10K TRAINING PLAN — week by week, one box per day ══ -->
+<section id="run10k">
+  <div class="container">
+    <span class="lined-eyebrow reveal">🏃 تحدي الـ 10 كم</span>
+    <h2 class="section-title reveal reveal-delay-1">خلا نقفل ملف <span>الـ 10 كم</span></h2>
+    <p class="section-sub reveal reveal-delay-2">برامج جري مدروسة 3-4 مرات في الاسبوع. اعرف خطتك المناسبة لمستواك في 30 ثانية بس.</p>
+
+    <div class="rk-finder reveal">
+      <h3>حاسبة التقييم</h3>
+      <p>عبي الخانتين تحت عشان تكتشف الخطة الأنسب لك.</p>
+      <form class="rk-form" id="rkForm" novalidate>
+        <div><label for="rkWeight">الوزن (كجم)</label><input id="rkWeight" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="85" /></div>
+        <div><label for="rkDistance">أقصى مسافة جري متواصل (كم)</label><input id="rkDistance" type="number" inputmode="decimal" min="0" max="15" step="0.1" placeholder="2.5" /></div>
+        <button type="submit">اكتشف خطتي</button>
+        <div class="rk-err" id="rkErr" aria-live="polite"></div>
+      </form>
+      <div class="rk-result" id="rkResult" aria-live="polite"></div>
+    </div>
+
+    <div class="rk-tabs" role="tablist"><button type="button" class="rk-tab" role="tab" data-plan="A" aria-selected="false"><b>12 أسبوع للـ 10 كم</b><small>12 أسبوع</small></button><button type="button" class="rk-tab" role="tab" data-plan="C" aria-selected="false"><b>10 أسابيع للـ 10 كم</b><small>10 أسابيع</small></button><button type="button" class="rk-tab" role="tab" data-plan="B" aria-selected="false"><b>6 أسابيع للـ 10 كم</b><small>6 أسابيع</small></button></div>
+    <p class="rk-desc" id="rkDesc"></p>
+
+    <div class="rk-board" id="rkBoard">
+      <div class="rk-nav">
+        <button type="button" id="rkPrev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> <span class="rk-nav-label">الأسبوع السابق</span></button>
+        <div class="rk-week-title"><b id="rkWeekTitle"></b><span id="rkPlanName"></span></div>
+        <button type="button" id="rkNext"><span class="rk-nav-label">الأسبوع الجاي</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <div class="rk-progress"><i id="rkBar"></i></div>
+      <div class="rk-chips" id="rkChips" aria-label="اختار الأسبوع"></div>
+      <div class="rk-summary" id="rkSummary"></div>
+      <div class="rk-days" id="rkDays"></div>
+      <p class="rk-notes">امش على هذا الجدول يوماً بيوم. اسمع لجسمك ولا تفوت أيام الراحة.<br />💡 كل جلسة جري: ابدأ بـ 5 دقائق مشي سريع واختمها بـ 5 دقائق مشي.</p>
+    </div>
+
+    <div class="rk-safety">
+      <h3>إرشادات السلامة وأجواء الخليج</h3>
+      <div class="rk-safety-grid"><div><b>التوقيت جداً مهم</b><p>دايماً خل تمرينك الصباح بدري (قبل 7) أو في المساء عشان تتجنب الشمس والإجهاد الحراري.</p></div><div><b>طريقة شرب الماي</b><p>لا تنتظر لين تعطش. اشرب ماي قبل التمرين واستخدم أملاح (إلكتروليتس) لتمارينك اللي تطوف 45 دقيقة.</p></div><div><b>اسمع لجسمك</b><p>العضلات تبني نفسها وقت الراحة. لا تسحب على أيام الراحة المجدولة، وإذا حسيت بضغط على مفاصلك بدل التمرين لسباحة أو سيكل.</p></div><div><b>السرعة ونبض القلب</b><p>اركض بسرعة خفيفة تقدر تسولف فيها. إذا حسيت إنك تلهث، خفف السرعة أو امش. طبيعي النبض يرتفع مع الحر.</p></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ FINAL CTA ══ -->
 <!-- ══ SCROLL-DRAWN BRAND STROKE ══ -->
 <section id="brandStroke" class="brand-stroke" aria-label="رسالة تحفيزية">
@@ -3234,6 +3405,68 @@
   if (!stage) return;
   const open = () => stage.classList.remove('rw--locked');
   stage.addEventListener('click', open);   // the button, or a tap anywhere on the blurred photos
+})();
+
+/* ── 10K plan: week-by-week day boxes (data from the 10K training-plan tool) ── */
+(function () {
+  const D = {"plans": {"A": [[{"k": "rw", "t": "جري 30 ثانية + مشي دقيقة — كرر 10 مرات"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري دقيقة + مشي دقيقة — كرر 10 مرات"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rw", "t": "جري دقيقة + مشي دقيقة — كرر 12 مرة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري 90 ثانية + مشي دقيقة — كرر 10 مرات"}, {"k": "cross", "t": "25 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري دقيقتين + مشي دقيقة — كرر 8 مرات"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rw", "t": "جري 90 ثانية + مشي 30 ثانية — كرر 10 مرات"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري دقيقتين ونص + مشي دقيقة — كرر 8 مرات"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري 3 دقائق + مشي دقيقة — كرر 8 مرات"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rw", "t": "جري 4 دقائق + مشي دقيقة — كرر 6 مرات"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري 5 دقائق + مشي دقيقة — كرر 5 مرات"}, {"k": "cross", "t": "35 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري 10 دقائق + مشي دقيقة — كرر مرتين"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rw", "t": "جري 10 دقائق + مشي 30 ثانية — كرر مرتين"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف متواصل 40 دقيقة"}, {"k": "cross", "t": "35 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "flex", "t": "جري 15 دقيقة أو تمارين بديلة 30 دقيقة"}, {"k": "flex", "t": "جري خفيف أو تمارين بديلة 30 دقيقة"}, {"k": "run", "t": "جري خفيف 3.2 كم بسرعة مريحة بدون توقف"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف متواصل 45 دقيقة"}, {"k": "cross", "t": "40 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "flex", "t": "جري 15 دقيقة أو تمارين بديلة 30 دقيقة"}, {"k": "flex", "t": "جري خفيف أو تمارين بديلة 30 دقيقة"}, {"k": "run", "t": "جري خفيف 4.8 كم بسرعة مريحة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 5.6 كم بسرعة مريحة"}, {"k": "cross", "t": "45 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "flex", "t": "جري 15 دقيقة أو تمارين بديلة 30 دقيقة"}, {"k": "flex", "t": "جري خفيف أو تمارين بديلة 30 دقيقة"}, {"k": "speed", "t": "فارتلك: 5.6 كم فيها 10 دفعات سرعة قوية (كل وحدة دقيقة)"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 7.2 كم بسرعة مريحة"}, {"k": "cross", "t": "50 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "flex", "t": "جري 15 دقيقة أو تمارين بديلة 30 دقيقة"}, {"k": "flex", "t": "جري خفيف أو تمارين بديلة 30 دقيقة"}, {"k": "speed", "t": "فارتلك: 6.4 كم فيها 10 دفعات سرعة قوية (كل وحدة دقيقة)"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 7.2 كم بسرعة مريحة"}, {"k": "cross", "t": "50 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "flex", "t": "جري 20 دقيقة أو تمارين بديلة 30 دقيقة"}, {"k": "flex", "t": "جري خفيف أو تمارين بديلة 30 دقيقة"}, {"k": "speed", "t": "فارتلك: 7.2 كم فيها 6 دفعات سرعة قوية (كل وحدة دقيقتين)"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 8 كم بسرعة مريحة"}, {"k": "cross", "t": "60 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "flex", "t": "جري 20 دقيقة أو تمارين بديلة 30 دقيقة"}, {"k": "flex", "t": "جري خفيف أو تمارين بديلة 30 دقيقة"}, {"k": "speed", "t": "فارتلك: 8 كم فيها 4 دفعات سرعة قوية (كل وحدة 3 دقائق)"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 9.6 كم بسرعة مريحة"}, {"k": "cross", "t": "55 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف 8.8 كم بسرعة مريحة"}, {"k": "speed", "t": "جري: 6.4 كم فيها دفعتين سرعة قوية (كل وحدة 5 دقائق)"}, {"k": "speed", "t": "جري خفيف: 6.4 كم فيها دفعتين سرعة قوية (كل وحدة 5 دقائق)"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 6.4 كم بسرعة مريحة"}, {"k": "cross", "t": "35 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "run", "t": "جري خفيف متواصل 45 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "taper", "t": "جري تنشيطي خفيف 3-4 كم"}, {"k": "race", "t": "اركض الـ 10 كم! 🏁"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}]], "C": [[{"k": "rw", "t": "جري خفيف 30 ثانية + مشي 30 ثانية — كرر 5 مرات، وبعدها جري خفيف 10 دقائق"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف متواصل 15 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري خفيف دقيقة + مشي 30 ثانية — كرر 10 مرات، وبعدها جري خفيف 15 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري خفيف 30 ثانية + مشي 30 ثانية — كرر 10 مرات، وبعدها جري خفيف 10 دقائق"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف متواصل 20 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري خفيف 5 دقائق + مشي دقيقة — كرر 5 مرات، وبعدها مشي 40 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري 10 دقائق + مشي 90 ثانية — كرر 3 مرات"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف متواصل 25 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "walk", "t": "راحة نشطة: جري خفيف 10 دقائق"}, {"k": "rw", "t": "جري خفيف 10 دقائق، مشي 3 دقائق، جري خفيف 10 دقائق"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري 3 دقائق + مشي دقيقة — كرر 10 مرات"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف متواصل 25 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري خفيف 20 دقيقة، مشي 90 ثانية، جري خفيف 10 دقائق"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري 5 دقائق + مشي دقيقة — كرر 6 مرات"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف متواصل 25 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري خفيف 15 دقيقة، مشي 90 ثانية، جري خفيف 15 دقيقة"}, {"k": "walk", "t": "مشي 45 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري 4 دقائق + مشي دقيقة — كرر 10 مرات"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف متواصل 30 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري خفيف 15 دقيقة، مشي 90 ثانية، جري خفيف 15 دقيقة"}, {"k": "run", "t": "جري خفيف متواصل 35 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "speed", "t": "جري خفيف 30 دقيقة + 4 تسارعات قصيرة (100 م) ورجعة مشي"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "speed", "t": "جري 10 دقائق ومشي 90 ثانية، وبعدها 4 جولات: (جري 3 د / مشي 1 د، جري 2 د / مشي 1 د، جري 1 د / مشي 2 د)"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف متواصل 45 دقيقة"}, {"k": "walk", "t": "مشي 45 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "speed", "t": "جري خفيف 30 دقيقة + 4 تسارعات قصيرة (100 م) ورجعة مشي"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري خفيف 20 دقيقة، مشي 90 ثانية، جري خفيف 10 دقائق"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف متواصل 50 دقيقة"}, {"k": "walk", "t": "مشي 60 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "speed", "t": "جري خفيف 30 دقيقة + 4 تسارعات قصيرة (100 م) ورجعة مشي"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "speed", "t": "جري خفيف دقيقة + مشي دقيقة — كرر 10 مرات، مشي 3 دقائق، وبعدها عيد كل شي مرة ثانية"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف 5 كم (أو 40 دقيقة)"}, {"k": "walk", "t": "مشي 45 دقيقة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "speed", "t": "جري خفيف 30 دقيقة + 4 تسارعات قصيرة (100 م) ورجعة مشي"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "speed", "t": "جري 10 دقائق ومشي 90 ثانية، وبعدها جري 5 ثم 4 ثم 3 ثم 2 ثم 1 دقيقة مع مشي دقيقة بينهم"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "taper", "t": "جري خفيف 15 دقيقة"}, {"k": "race", "t": "اركض الـ 10 كم! 🏁"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}]], "B": [[{"k": "rw", "t": "جري 30 ثانية + مشي دقيقة — كرر 10 مرات"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري 3 دقائق + مشي دقيقة — كرر 8 مرات"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rw", "t": "جري 4 دقائق + مشي دقيقة — كرر 6 مرات"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "rw", "t": "جري 90 ثانية + مشي دقيقة — كرر 10 مرات"}, {"k": "cross", "t": "35 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "rw", "t": "جري 10 دقائق + مشي 30 ثانية — كرر مرتين"}, {"k": "cross", "t": "30 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "run", "t": "جري خفيف 3 كم بسرعة مريحة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 4 كم بسرعة مريحة"}, {"k": "cross", "t": "45 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "run", "t": "جري خفيف 5 كم بسرعة مريحة"}, {"k": "flex", "t": "جري خفيف أو تمارين بديلة 30 دقيقة"}, {"k": "run", "t": "جري خفيف 5.5 كم بسرعة مريحة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 6.5 كم بسرعة مريحة"}, {"k": "cross", "t": "45 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "speed", "t": "إنترفل: 5 كم فيها 10 دفعات سرعة قوية (كل وحدة دقيقة)"}, {"k": "flex", "t": "جري خفيف أو تمارين بديلة 30 دقيقة"}, {"k": "run", "t": "جري خفيف 7 كم بسرعة مريحة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 8 كم بسرعة مريحة"}, {"k": "cross", "t": "50 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "speed", "t": "إنترفل: 8 كم فيها 10 دفعات سرعة قوية (كل وحدة دقيقة)"}, {"k": "flex", "t": "جري 20 دقيقة أو تمارين بديلة 30 دقيقة"}, {"k": "run", "t": "جري خفيف 9-10 كم بسرعة مريحة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}], [{"k": "run", "t": "جري خفيف 6.5 كم بسرعة مريحة"}, {"k": "cross", "t": "45 دقيقة سيكل، سباحة، إليبتكال أو تمارين قوة"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "taper", "t": "جري خفيف 20 دقيقة + 4 تسارعات قصيرة (75 م)"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}, {"k": "race", "t": "اركض الـ 10 كم! 🏁"}, {"k": "rest", "t": "خل جسمك يرتاح ويتعافى"}]]}, "names": {"A": "12 أسبوع للـ 10 كم", "C": "10 أسابيع للـ 10 كم", "B": "6 أسابيع للـ 10 كم"}, "descs": {"A": "تركز الخطة على المشي والجري مع بعض عشان نرفع لياقتك ونحمي مفاصلك. ممتازة جداً للأوزان الثقيلة أو اللي بيبدأون من الصفر.", "C": "تدرج مريح من المشي والجري الخفيف إلى الجري المتواصل. تناسب اللي يقدرون يهرولون خفيف بس يحتاجون يرفعون المسافة.", "B": "للعدائين اللي يركضون 4 كم وفوق. نركز فيها على تمارين الفترات (الإنترفل) والتمبو وزيادة المسافة بشكل مدروس."}, "focus": {"A": "<strong>التركيز:</strong> فترات المشي/الجري + حماية العضلات والعظام وسلامة المفاصل.", "C": "<strong>التركيز:</strong> بناء قدرة التحمل الثابتة والانتقال السلس إلى الجري الطويل التدريجي.", "B": "<strong>التركيز:</strong> الجري الفتري، وتمارين الإيقاع (التمبو)، وزيادة المسافات الأسبوعية بشكل منظم."}, "days": ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], "kinds": {"rw": "مشي + جري", "run": "جري خفيف", "speed": "سرعات", "cross": "تمارين بديلة", "flex": "جري أو بديلة", "walk": "راحة نشطة", "rest": "راحة", "taper": "تخفيف", "race": "يوم السباق"}, "summary": {"run": "أيام جري", "cross": "تمارين بديلة", "rest": "راحة"}, "week": "الأسبوع", "of": "من", "badge": "الخطة الموصى بها", "errW": "الرجاء إدخال وزن صحيح.", "errD": "الرجاء إدخال مسافة صحيحة."};
+  const $ = id => document.getElementById(id);
+  if (!$('rkDays')) return;
+  const KEY = 'muayadfit-10k';
+  let state = { plan: 'A', week: 0 };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && D.plans[s.plan]) state = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  function render() {
+    const weeks = D.plans[state.plan];
+    state.week = Math.min(Math.max(state.week, 0), weeks.length - 1);
+    const n = state.week + 1, total = weeks.length;
+    document.querySelectorAll('.rk-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.plan === state.plan)));
+    $('rkDesc').textContent = D.descs[state.plan];
+    $('rkWeekTitle').textContent = D.week + ' ' + n + ' ' + D.of + ' ' + total;
+    $('rkPlanName').textContent = D.names[state.plan];
+    $('rkBar').style.width = (n / total * 100) + '%';
+    $('rkPrev').disabled = state.week === 0;
+    $('rkNext').disabled = state.week === total - 1;
+
+    $('rkChips').innerHTML = weeks.map((_, i) =>
+      '<button type="button" class="rk-chip' + (i < state.week ? ' done' : '') + '" data-week="' + i + '"' +
+      (i === state.week ? ' aria-current="true"' : '') + '>' + (i + 1) + '</button>').join('');
+
+    const week = weeks[state.week];
+    const count = k => week.filter(d => k.includes(d.k)).length;
+    const runs = count(['rw', 'run', 'speed', 'taper', 'race']), cross = count(['cross', 'flex']), rest = count(['rest', 'walk']);
+    $('rkSummary').innerHTML = '<span>🏃 ' + runs + ' ' + D.summary.run + '</span>' +
+      (cross ? '<span>🚴 ' + cross + ' ' + D.summary.cross + '</span>' : '') + '<span>😴 ' + rest + ' ' + D.summary.rest + '</span>';
+
+    $('rkDays').innerHTML = week.map((d, i) =>
+      '<div class="rk-day" data-k="' + d.k + '" style="animation-delay:' + (i * 40) + 'ms">' +
+      '<div class="rk-day-name">' + D.days[i] + '</div>' +
+      '<span class="rk-kind">' + D.kinds[d.k] + '</span>' +
+      '<div class="rk-text">' + d.t + '</div></div>').join('');
+    save();
+  }
+  const go = (plan, week) => { if (plan) state.plan = plan; state.week = week; render(); };
+
+  document.querySelectorAll('.rk-tab').forEach(t => t.addEventListener('click', () => go(t.dataset.plan, 0)));
+  $('rkPrev').addEventListener('click', () => go(null, state.week - 1));
+  $('rkNext').addEventListener('click', () => go(null, state.week + 1));
+  $('rkChips').addEventListener('click', e => { const b = e.target.closest('.rk-chip'); if (b) go(null, +b.dataset.week); });
+
+  // Plan finder: same rule as the 10K tool (weight ≥ 100 or < 2 km → 12 weeks; ≥ 4 km → 6 weeks; else 10 weeks)
+  $('rkForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const w = parseFloat($('rkWeight').value), km = parseFloat($('rkDistance').value);
+    if (isNaN(w) || w <= 0) { $('rkErr').textContent = D.errW; return; }
+    if (isNaN(km) || km < 0) { $('rkErr').textContent = D.errD; return; }
+    $('rkErr').textContent = '';
+    const plan = (w >= 100 || km < 2) ? 'A' : (km >= 4 ? 'B' : 'C');
+    $('rkResult').innerHTML = '<b class="rk-badge">' + D.badge + ': ' + D.names[plan] + '</b><br>' + D.focus[plan];
+    $('rkResult').classList.add('show');
+    go(plan, 0);
+    setTimeout(() => document.querySelector('.rk-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  });
+  render();
 })();
 
 /* ── Theme toggle: light by default, dark on request, choice remembered ── */
