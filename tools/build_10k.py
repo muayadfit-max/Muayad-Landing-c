@@ -20,10 +20,10 @@ LANGS = {
         other="/en/10k/", other_label="EN", other_lang="en", other_aria="English version",
         title="خطة الـ 10 كم المجانية | مؤيد العبري — muayadfit",
         desc="جاوب على 6 أسئلة واعرف خطة الـ 10 كم اللي تناسب مستواك: 6 أو 10 أو 12 أسبوع، يوم بيوم، مع فيديو إحماء. مجاناً من مؤيد العبري.",
-        by="خطة مجانية من", name="مؤيد العبري",
+        by="خطة مجانية من", name="مؤيد العبري", hero_alt="مؤيد يركض في سباق جبلي في عُمان ويرفع إبهامه",
         about_title="من مؤيد؟",
         about="مدرب يغير جسمك ساعدت +300 متدرّب يوصلوا لهدفهم. إذا تريد برنامج تغذية وتمارين مخصص لك على حسب هدفك ونمط حياتك، شوف موقعي.",
-        about_btn="زور موقعي", bar_btn="عن مؤيد",
+        about_btn="زور موقعي", bar_btn="شوف موقعي",
         copy='© 2026 muayadfit — جميع الحقوق محفوظة · <a href="/en/10k/" hreflang="en" lang="en" style="color:inherit;">English</a>',
     ),
     "en": dict(
@@ -31,10 +31,10 @@ LANGS = {
         other="/10k/", other_label="عربي", other_lang="ar", other_aria="النسخة العربية",
         title="Free 10K Training Plan | Muayad Al Abri — muayadfit",
         desc="Answer 6 questions to find the 10K plan for your level: 6, 10 or 12 weeks, day by day, with a warm-up video. Free from Muayad Al Abri.",
-        by="A free plan by", name="Muayad Al Abri",
+        by="A free plan by", name="Muayad Al Abri", hero_alt="Muayad giving a thumbs-up while running a mountain race in Oman",
         about_title="Who's Muayad?",
         about="An online coach from Oman who has helped 300+ clients reach their goals. If you want a nutrition and training program tailored to your goal and lifestyle, check out my website.",
-        about_btn="Visit my website", bar_btn="About me",
+        about_btn="Visit my website", bar_btn="My website",
         copy='© 2026 muayadfit — All rights reserved · <a href="/10k/" hreflang="ar" lang="ar" style="color:inherit;">العربية</a>',
     ),
 }
@@ -58,6 +58,29 @@ EXTRA_CSS = """
     .rk-about-card p { font-size: 0.92rem; line-height: 1.8; color: rgba(var(--text-rgb),0.72); margin-bottom: 12px; }
     .rk-about-card a.btn-primary { display: inline-flex; font-size: 0.92rem; padding: 12px 22px; }
     @media (max-width: 640px) { .rk-about-card { flex-direction: column; text-align: center; } }
+    /* Photo hero at the top of the share page */
+    #run10k { padding-top: 0; }
+    .rk-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 600px; margin: 0 -20px 48px;
+      background: linear-gradient(180deg, #2c5f99 0%, #6d98c3 60%, #a7c1d9 100%); color: #fff; }
+    .rk-hero-img { position: absolute; top: 0; bottom: 0; inset-inline-end: 0; width: 46%; height: 100%; object-fit: cover; object-position: 50% 62%;
+      -webkit-mask-image: linear-gradient(to left, #000 70%, transparent); mask-image: linear-gradient(to left, #000 70%, transparent); }
+    [dir="rtl"] .rk-hero-img { -webkit-mask-image: linear-gradient(to right, #000 70%, transparent); mask-image: linear-gradient(to right, #000 70%, transparent); }
+    .rk-hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0, transparent 22%); pointer-events: none; }
+    .rk-hero-body { position: relative; width: 54%; padding: 60px 6vw 90px; text-align: start; }
+    .rk-hero .rk-by { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.3); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .rk-hero .rk-by span { color: rgba(255,255,255,0.8); }
+    .rk-hero .lined-eyebrow { color: #fff; }
+    .rk-hero .section-title { color: #fff; text-shadow: 0 2px 18px rgba(10,30,60,0.35); }
+    #run10k .rk-hero .section-title span { color: #ffd54a; }
+    .rk-hero .section-sub { color: #fff; opacity: 1; margin-inline: 0; max-width: 520px; text-shadow: 0 1px 10px rgba(10,30,60,0.3); }
+    @media (max-width: 900px) {
+      .rk-hero { align-items: flex-start; min-height: 80svh; margin-bottom: 28px; }
+      .rk-hero-img { width: 100%; object-position: 50% 78%; -webkit-mask-image: none; mask-image: none; }
+      [dir="rtl"] .rk-hero-img { -webkit-mask-image: none; mask-image: none; }
+      .rk-hero-shade { background: linear-gradient(to bottom, rgba(16,40,72,0.55) 0, rgba(16,40,72,0) 42%), linear-gradient(to top, var(--bg) 0, transparent 14%); }
+      .rk-hero-body { width: 100%; padding: 28px 20px; text-align: center; }
+      .rk-hero .section-sub { margin-inline: auto; }
+    }
 """
 
 
@@ -99,6 +122,13 @@ def build(cfg):
     section = re.sub(r'(src|poster)="(?:\.\./)?(videos|images)/', r'\1="/\2/', section)
     by = ('    <a class="rk-by reveal" href="' + cfg["home"] + '"><img src="/profile.jpg" alt="" /> <span>' + cfg["by"] + '</span> ' + cfg["name"] + '</a><br />\n')
     section = section.replace('  <div class="container">\n', '  <div class="container">\n' + by, 1)
+    # Full-width photo hero: the tag, eyebrow, title and intro move out of the container onto the photo
+    intro = one(r'(    <a class="rk-by.*?</p>\n)\n', section)[1]
+    section = section.replace(intro, '', 1)
+    hero = ('  <div class="rk-hero">\n    <img class="rk-hero-img" src="/images/run-thumbsup.jpg" alt="' + cfg["hero_alt"] +
+            '" width="1200" height="1800" fetchpriority="high" />\n    <div class="rk-hero-shade"></div>\n    <div class="rk-hero-body">\n' +
+            re.sub(r' reveal(?:-delay-\d)?', '', intro) + '    </div>\n  </div>\n')
+    section = section.replace('<section id="run10k">\n', '<section id="run10k">\n' + hero, 1)
 
     about = f'''<section class="rk-about">
   <div class="rk-about-card reveal">
